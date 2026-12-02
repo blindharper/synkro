@@ -162,7 +162,7 @@ T* Dx11Program::PrepareShader( Dx11GraphicsDevice* device, const ProgramStageTyp
 		if ( IsAscii(data.Begin(), data.Size()) )
 		{
 			// Compile program.
-			UINT dwFlags =  0;
+			UINT dwFlags = 0;
 #ifdef SYNKRO_DEBUG
 			dwFlags |= D3DCOMPILE_DEBUG;
 #endif // SYNKRO_DEBUG

@@ -17,10 +17,12 @@
 #include "config.h"
 #include <gfx/GraphicsSystemImpl.h>
 #include <gfx/IGraphicsSystem.h>
+#include <combaseapi.h>
 
 
-struct IDXGIFactory1;
-struct IDXGIAdapter1;
+struct IDXGIDebug1;
+struct IDXGIFactory4;
+// struct IDXGIAdapter1; TODO: Remove???
 
 
 namespace synkro
@@ -44,16 +46,17 @@ public:
 	IGraphicsDevice*										CreateDevice( UInt index );
 
 private:
-	lang::Vector<IDXGIAdapter1*>							_adapters;
+	lang::Vector<IUnknown*>									_adapters;
 	HMODULE													_dllDxGi;
 	HMODULE													_dllDx10;
 	HMODULE													_dllDx12;
 	HMODULE													_dllDComp;
-	IDXGIFactory1*											_factory;
+	IDXGIDebug1*											_debug;
+	IDXGIFactory4*											_factory;
 
 	HMODULE													LoadLib( const lang::String& lib, UInt version );
 	FARPROC													GetEntryPoint( HMODULE module, const char* name );
-	Bool													GetCaps( IDXGIAdapter1* adapter, GraphicsDeviceDesc& desc );
+	Bool													GetCaps( IUnknown* adapter, GraphicsDeviceDesc& desc );
 };
 
 

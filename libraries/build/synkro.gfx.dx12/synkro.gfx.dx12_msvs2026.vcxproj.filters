@@ -25,6 +25,42 @@
     <Filter Include="GraphicsSystem\DirectX12\DataBuffer\Index">
       <UniqueIdentifier>{5dd1a292-1b28-49f2-92c5-b5404b97ab73}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\Resource">
+      <UniqueIdentifier>{fa18c747-9491-4bec-a87a-242ad3e0be79}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\Resource\Buffer">
+      <UniqueIdentifier>{1bd9460d-667c-484a-a2cd-1c22b549e14a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\Resource\Buffer\Structured">
+      <UniqueIdentifier>{f83acfc7-8257-478a-bc6e-0afa7e9ed3e5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\RenderWindow">
+      <UniqueIdentifier>{3b415ee9-4712-473e-bbf7-59b09d9f2da7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\RenderWindow\Frame">
+      <UniqueIdentifier>{a8a012b4-99b6-464e-8ab8-57b4d8e6f7f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\Resource\Texture">
+      <UniqueIdentifier>{fb072712-db75-4e9d-a88c-f904bf3417e9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\Resource\Texture\Texture">
+      <UniqueIdentifier>{de12629a-1797-47e2-be4e-3735c0144cc9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\Resource\Texture\Texture\Plain">
+      <UniqueIdentifier>{1891b547-ffa3-4a82-bd50-4a3213354a4d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\RenderWindow\View">
+      <UniqueIdentifier>{b5568845-5db7-4d60-9479-0ebd93f49865}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\ScissorRect">
+      <UniqueIdentifier>{8095ce6f-a773-466f-ac7e-a50739c26a6c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\DataBuffer\Vertex">
+      <UniqueIdentifier>{21da433c-a84a-4566-9b75-9b3c98c4d82b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\Program">
+      <UniqueIdentifier>{ee76f31c-5e1f-41d9-9537-024f815fff05}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\synkro.gfx.dx12\synkro.gfx.dx12.cpp" />
@@ -42,6 +78,27 @@
     </ClCompile>
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12IndexBuffer.cpp">
       <Filter>GraphicsSystem\DirectX12\DataBuffer\Index</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12StructuredBuffer.cpp">
+      <Filter>GraphicsSystem\DirectX12\Resource\Buffer\Structured</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12FrameRenderWindow.cpp">
+      <Filter>GraphicsSystem\DirectX12\RenderWindow\Frame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ViewRenderWindow.cpp">
+      <Filter>GraphicsSystem\DirectX12\RenderWindow\View</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12PlainTexture.cpp">
+      <Filter>GraphicsSystem\DirectX12\Resource\Texture\Texture\Plain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ScissorRect.cpp">
+      <Filter>GraphicsSystem\DirectX12\ScissorRect</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12VertexBuffer.cpp">
+      <Filter>GraphicsSystem\DirectX12\DataBuffer\Vertex</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12VertexBufferSet.cpp">
+      <Filter>GraphicsSystem\DirectX12\DataBuffer\Vertex</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -66,12 +123,42 @@
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12IndexBuffer.h">
       <Filter>GraphicsSystem\DirectX12\DataBuffer\Index</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12StructuredBuffer.h">
+      <Filter>GraphicsSystem\DirectX12\Resource\Buffer\Structured</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12FrameRenderWindow.h">
+      <Filter>GraphicsSystem\DirectX12\RenderWindow\Frame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12ViewRenderWindow.h">
+      <Filter>GraphicsSystem\DirectX12\RenderWindow\View</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12PlainTexture.h">
+      <Filter>GraphicsSystem\DirectX12\Resource\Texture\Texture\Plain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12ScissorRect.h">
+      <Filter>GraphicsSystem\DirectX12\ScissorRect</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12VertexBuffer.h">
+      <Filter>GraphicsSystem\DirectX12\DataBuffer\Vertex</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12VertexBufferSet.h">
+      <Filter>GraphicsSystem\DirectX12\DataBuffer\Vertex</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\src\synkro.gfx.dx12\factories.inl" />
     <None Include="..\..\src\synkro.gfx.dx12\resources.inl" />
     <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12IndexBuffer.inl">
       <Filter>GraphicsSystem\DirectX12\DataBuffer\Index</Filter>
+    </None>
+    <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12FrameRenderWindow.inl">
+      <Filter>GraphicsSystem\DirectX12\RenderWindow\Frame</Filter>
+    </None>
+    <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12ViewRenderWindow.inl">
+      <Filter>GraphicsSystem\DirectX12\RenderWindow\View</Filter>
+    </None>
+    <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12VertexBufferSet.inl">
+      <Filter>GraphicsSystem\DirectX12\DataBuffer\Vertex</Filter>
     </None>
   </ItemGroup>
 </Project>

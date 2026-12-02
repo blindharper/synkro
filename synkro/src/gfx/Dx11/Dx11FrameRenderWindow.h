@@ -55,8 +55,8 @@ private:
 	ID3D11RenderTargetView*									_rtv;
 	D3D11_VIEWPORT											_viewport;
 	DXGI_SWAP_CHAIN_DESC									_sd;
-    UINT													_sampleCount;
-    UINT													_sampleQuality;
+	UINT													_sampleCount;
+	UINT													_sampleQuality;
 	UINT													_syncInterval;
 };
 
