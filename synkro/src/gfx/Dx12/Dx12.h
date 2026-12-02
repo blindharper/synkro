@@ -40,11 +40,11 @@
 #include <internal/SafeRelease.h>
 #include <internal/Zero.h>
 #include <d3d12.h>
-#include <dxgi.h>
+#include <dxgi1_4.h>
 #include <d3dcompiler.h>
 
 
-typedef HRESULT (WINAPI *LPD3D12CREATEDEVICE)( IDXGIAdapter*, D3D_DRIVER_TYPE, HMODULE, UINT, D3D_FEATURE_LEVEL*, UINT, UINT, ID3D12Device**, D3D_FEATURE_LEVEL* );
+typedef HRESULT (WINAPI *LPD3D12CREATEDEVICE)( IUnknown*, D3D_FEATURE_LEVEL, REFIID, void** );
 typedef HRESULT (WINAPI *LPD3DREFLECT)( LPCVOID, SIZE_T, REFIID, void** );
 typedef HRESULT (WINAPI *LPD3D10CREATEBLOB)( SIZE_T, ID3D10Blob** );
 typedef HRESULT (WINAPI *LPD3DCOMPILE)( LPCVOID, SIZE_T, LPCSTR, const D3D_SHADER_MACRO*, ID3DInclude*, LPCSTR, LPCSTR, UINT, UINT, ID3DBlob**, ID3DBlob** );

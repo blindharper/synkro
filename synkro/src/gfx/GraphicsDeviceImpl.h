@@ -75,9 +75,9 @@ protected:
 		void*	Data;
 	};
 
-	typedef lang::MapPair<UInt, ShaderDesc>				ShaderEntry;
+	typedef lang::MapPair<UInt, ShaderDesc>					ShaderEntry;
 
-	lang::Map<UInt, ShaderDesc>							_shaders;
+	lang::Map<UInt, ShaderDesc>								_shaders;
 	GraphicsDeviceDesc										_desc;
 	P(IBlendStateSet)										_blendStates;
 	P(IDepthStencilState)									_depthStencilState;

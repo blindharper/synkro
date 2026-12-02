@@ -48,9 +48,23 @@ GraphicsDevice::GraphicsDevice( GraphicsSystemEx* graphicsSystem, IWindowSystemE
 	Logger( log, LogFacility::GraphicsSystem )
 {
 	// Get default states.
-	_blendStates = new BlendStateSet( _device->GetBlendStates() );
-	_depthStencilState = new DepthStencilState( _device->GetDepthStencilState() );
-	_rasterizerState = new RasterizerState( _device->GetRasterizerState() );
+	IBlendStateSet* blendStates = _device->GetBlendStates();
+	if ( blendStates != nullptr )
+	{
+		_blendStates = new BlendStateSet( blendStates );
+	}
+	
+	IDepthStencilState* depthStencilState = _device->GetDepthStencilState();
+	if ( depthStencilState != nullptr )
+	{
+		_depthStencilState = new DepthStencilState( depthStencilState );
+	}
+
+	IRasterizerState* rasterizerState = _device->GetRasterizerState();
+	if ( rasterizerState != nullptr )
+	{
+		_rasterizerState = new RasterizerState( rasterizerState );
+	}
 
 	// Dump device capabilities.
 	LogInfo( MessagePriority::Lowest, Formatter::Format(L"Dumping graphics device capabilities...") );

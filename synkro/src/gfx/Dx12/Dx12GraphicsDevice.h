@@ -17,6 +17,7 @@
 #include "config.h"
 #include <lang/Map.h>
 #include <gfx/GraphicsDeviceImpl.h>
+#include <gfx/Dx/DxGi.h>
 #undef new
 #include <d3d12.h>
 #define new SYNKRO_NEW
@@ -35,8 +36,9 @@ class Dx12GraphicsDevice :
 	public GraphicsDeviceImpl<IGraphicsDevice>
 {
 public:
-	// Constructor.
-	Dx12GraphicsDevice( /*IDXGIFactory1* factory, IDXGIAdapter1* adapter, */GraphicsDeviceDesc& desc, diag::ILog* log);
+	// Constructor & destructor.
+	Dx12GraphicsDevice( IDXGIFactory4* factory, IUnknown* adapter, GraphicsDeviceDesc& desc, diag::ILog* log );
+	~Dx12GraphicsDevice();
 
 	// IGraphicsDevice methods.
 	IFrameRenderWindow*										CreateRenderWindow( win::IFrameWindow* window, const DisplayMode& displayMode, Bool vsync, UInt sampleCount, UInt sampleQuality );
@@ -60,8 +62,13 @@ public:
 	Bool													IsSupported( const img::PixelFormat& format ) const;
 
 private:
-	D3D_FEATURE_LEVEL										_level;
-	/*IDXGIFactory1* _factory;*/
+	friend class Dx12FrameRenderWindow;
+	friend class Dx12ViewRenderWindow;
+
+	IDXGIFactory4*											_factory;
+	ID3D12Device*											_device;
+	ID3D12DescriptorHeap*									_rtvHeap;
+	ID3D12DescriptorHeap*									_srvHeap;
 };
 
 

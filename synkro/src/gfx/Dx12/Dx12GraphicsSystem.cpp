@@ -12,7 +12,7 @@
 //==============================================================================
 #include "config.h"
 #include "Dx12GraphicsSystem.h"
-/*#include "Dx12GraphicsDevice.h"*/
+#include "Dx12GraphicsDevice.h"
 #include "Dx12.h"
 #include <gfx/Dx/DxGi.h>
 
@@ -50,10 +50,11 @@ namespace gfx
 
 Dx12GraphicsSystem::Dx12GraphicsSystem( ILog* log ) :
 	GraphicsSystemImpl<IGraphicsSystem>( L"Direct3D 12", nullptr, log ),
-	_adapters( A(IDXGIAdapter1*) ),
+	_adapters( A(IUnknown*) ),
 	_dllDxGi( nullptr ),
 	_dllDx12( nullptr ),
 	_dllDComp( nullptr ),
+	_debug( nullptr ),
 	_factory( nullptr )
 {
 	HRESULT hr = S_OK;
@@ -64,8 +65,21 @@ Dx12GraphicsSystem::Dx12GraphicsSystem( ILog* log ) :
 
 	// Initialize DXGI.
 	LogInfo( MessagePriority::Lowest, Formatter::Format(Str::Initializing, L"DXGI") );
-	LPCREATEDXGIFACTORY pCreateDXGIFactory = (LPCREATEDXGIFACTORY)::GetProcAddress( _dllDxGi, "CreateDXGIFactory1" );
-	if ( (pCreateDXGIFactory == nullptr) || FAILED(hr = pCreateDXGIFactory(__uuidof(IDXGIFactory), (void**)(&_factory))) )
+
+	UINT dwFlags = 0;
+
+#ifdef SYNKRO_DEBUG
+	LPDXGIGETDEBUGINTERFACE1 pDXGIGetDebugInterface1 = (LPDXGIGETDEBUGINTERFACE1)::GetProcAddress( _dllDxGi, "DXGIGetDebugInterface1" );
+	if ( (pDXGIGetDebugInterface1 == nullptr) || FAILED(hr = pDXGIGetDebugInterface1(0, __uuidof(IDXGIDebug1), (void**)(&_debug))) )
+		throw GraphicsException( String::Format(Str::InitializeFail, L"DXGI"), DxGi::ToString(hr) );
+
+	// Enable debug layers.
+	_debug->EnableLeakTrackingForThread();
+	dwFlags |= DXGI_CREATE_FACTORY_DEBUG;
+#endif // SYNKRO_DEBUG
+
+	LPCREATEDXGIFACTORY2 pCreateDXGIFactory2 = (LPCREATEDXGIFACTORY2)::GetProcAddress( _dllDxGi, "CreateDXGIFactory2" );
+	if ( (pCreateDXGIFactory2 == nullptr) || FAILED(hr = pCreateDXGIFactory2(dwFlags, __uuidof(IDXGIFactory4), (void**)(&_factory))) )
 		throw GraphicsException( String::Format(Str::InitializeFail, L"DXGI"), DxGi::ToString(hr) );
 	
 	LogInfo( MessagePriority::Lowest, Formatter::Format(Str::Done) );
@@ -88,39 +102,75 @@ Dx12GraphicsSystem::Dx12GraphicsSystem( ILog* log ) :
 	Dx12::CreateBlob = (LPD3D10CREATEBLOB)GetEntryPoint( _dllDx10, "D3D10CreateBlob" );
 	Dx12::Reflect = (LPD3DREFLECT)GetEntryPoint( _dllDComp, "D3DReflect" );
 	Dx12::Compile = (LPD3DCOMPILE)GetEntryPoint(_dllDComp, "D3DCompile");
+	LogInfo( MessagePriority::Lowest, Formatter::Format(Str::Done) );
 
 	// Find available hardware devices.
 	UINT i = 0;
-	IDXGIAdapter1* adapter = nullptr;
-	while ( _factory->EnumAdapters(i++, (IDXGIAdapter**)&adapter) != DXGI_ERROR_NOT_FOUND )
+	IDXGIAdapter1* hardwareAdapter = nullptr;
+	IDXGIFactory6* factory6 = nullptr;
+	Bool foundHardware = false;
+	if ( SUCCEEDED(hr = _factory->QueryInterface(__uuidof(IDXGIFactory6), (void**)(&factory6))) )
 	{
-		DXGI_ADAPTER_DESC ad;
-		adapter->GetDesc( &ad );
-		GraphicsDeviceDesc desc( ad.Description, ad.DedicatedVideoMemory, GraphicsDeviceType::Hardware );
-		if ( GetCaps(adapter, desc) )
+		for ( UINT i = 0; SUCCEEDED(hr = factory6->EnumAdapterByGpuPreference(i, DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, __uuidof(IDXGIAdapter1), (void**)(&hardwareAdapter))); ++i )
 		{
-			_devices.Add( desc );
-			_adapters.Add( adapter );
+			DXGI_ADAPTER_DESC1 ad;
+			hardwareAdapter->GetDesc1( &ad );
+
+			// Skip Basic Render Driver adapter.
+			if ( ad.Flags & DXGI_ADAPTER_FLAG_SOFTWARE )
+			{
+				hardwareAdapter->Release();
+				continue;
+			}
+
+			GraphicsDeviceDesc desc( ad.Description, ad.DedicatedVideoMemory, GraphicsDeviceType::Hardware );
+			if ( GetCaps(hardwareAdapter, desc) )
+			{
+				_devices.Add( desc );
+				_adapters.Add( hardwareAdapter );
+				foundHardware = true;
+				break;
+			}
+		}
+	}
+	SafeRelease( factory6 );
+
+	if ( !foundHardware )
+	{
+		for ( UINT i = 0; SUCCEEDED(hr = _factory->EnumAdapters1(i, &hardwareAdapter)); ++i )
+		{
+			DXGI_ADAPTER_DESC1 ad;
+			hardwareAdapter->GetDesc1( &ad );
+
+			// Skip Basic Render Driver adapter.
+			if ( ad.Flags & DXGI_ADAPTER_FLAG_SOFTWARE )
+			{
+				hardwareAdapter->Release();
+				continue;
+			}
+
+			GraphicsDeviceDesc desc( ad.Description, ad.DedicatedVideoMemory, GraphicsDeviceType::Hardware );
+			if ( GetCaps(hardwareAdapter, desc) )
+			{
+				_devices.Add( desc );
+				_adapters.Add( hardwareAdapter );
+				foundHardware = true;
+				break;
+			}
 		}
 	}
 	
 	// Add software rasterizer.
+	IDXGIAdapter* softwareAdapter = nullptr;
 	GraphicsDeviceDesc desc( L"Software Rasterizer", 0, GraphicsDeviceType::Software );
-	if ( GetCaps(nullptr, desc) )
+	if ( SUCCEEDED(hr = _factory->EnumWarpAdapter(__uuidof(IDXGIAdapter), (void**)(&softwareAdapter))) )
 	{
-		_devices.Add( desc );
-		_adapters.Add( nullptr );
+		if ( GetCaps(softwareAdapter, desc) )
+		{
+			_devices.Add( desc );
+			_adapters.Add( softwareAdapter );
+		}
 	}
-	
-	// Add reference device.
-	GraphicsDeviceDesc desc2( L"Reference Device", 0, GraphicsDeviceType::Reference );
-	if ( GetCaps(nullptr, desc2) )
-	{
-		_devices.Add( desc2 );
-		_adapters.Add( nullptr );
-	}
-
-	LogInfo( MessagePriority::Lowest, Formatter::Format(Str::Done) );
 }
 
 Dx12GraphicsSystem::~Dx12GraphicsSystem()
@@ -140,11 +190,7 @@ Dx12GraphicsSystem::~Dx12GraphicsSystem()
 
 IGraphicsDevice* Dx12GraphicsSystem::CreateDevice( UInt index )
 {
-	// TODO: Remove!!!
-	throw Exception( L"CreateDevice() not implemented!" );
-	// TODO: Remove!!!
-
-	return nullptr;/* new Dx12GraphicsDevice( _factory, _adapters[index], _devices[index], _log );*/
+	return new Dx12GraphicsDevice( _factory, _adapters[index], _devices[index], _log );
 }
 
 HMODULE Dx12GraphicsSystem::LoadLib( const String& lib, UInt version )
@@ -172,21 +218,14 @@ FARPROC Dx12GraphicsSystem::GetEntryPoint( HMODULE module, const char* name )
 	return proc;
 }
 
-Bool Dx12GraphicsSystem::GetCaps( IDXGIAdapter1* adapter, GraphicsDeviceDesc& desc )
+Bool Dx12GraphicsSystem::GetCaps( IUnknown* adapter, GraphicsDeviceDesc& desc )
 {
-	/*HRESULT hr = S_OK;
-	UINT flags = 0;
-	ID3D12Device* device = nullptr;
-	ID3D12DeviceContext* context = nullptr;
-	D3D_FEATURE_LEVEL level = D3D_FEATURE_LEVEL_12_0;
-
-#ifdef SYNKRO_DEBUG
-	flags |= D3D12_CREATE_DEVICE_DEBUG;
-#endif // SYNKRO_DEBUG
+	HRESULT hr = S_OK;
+	D3D_FEATURE_LEVEL level = D3D_FEATURE_LEVEL_11_0;
 
 	// Create device.
 	hr = S_OK;
-	if ( (Dx12::CreateDevice == nullptr) || FAILED(hr = Dx12::CreateDevice(adapter, Dx12::Convert(desc.Type), (HMODULE)nullptr, flags, nullptr, 0, D3D12_SDK_VERSION, &device, &level, &context)) )
+	if ( (Dx12::CreateDevice == nullptr) || FAILED(hr = Dx12::CreateDevice(adapter, level, __uuidof(ID3D12Device), (void**)nullptr)) )
 		return false;
 
 	// Get device capabilities.
@@ -195,8 +234,6 @@ Bool Dx12GraphicsSystem::GetCaps( IDXGIAdapter1* adapter, GraphicsDeviceDesc& de
 	desc.TopDown			= false;
 	desc.RenderTargetCount	= D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT;
 
-	device->Release();
-	context->Release();*/
 	return true;
 }
 

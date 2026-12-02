@@ -97,7 +97,7 @@ void Dx12IndexBuffer::Resize( UInt count )
 	desc.Flags				= D3D12_RESOURCE_FLAG_NONE;
 
 	HRESULT hr = S_OK;
-	if ( FAILED(hr = _device->CreateCommittedResource(&props, D3D12_HEAP_FLAG_NONE, &desc, D3D12_RESOURCE_STATE_GENERIC_READ, nullptr, IID_PPV_ARGS(&_buffer))) )
+	if ( FAILED(hr = _device->CreateCommittedResource(&props, D3D12_HEAP_FLAG_NONE, &desc, D3D12_RESOURCE_STATE_INDEX_BUFFER, nullptr, __uuidof(ID3D12Resource), (void**)&_buffer)) )
 		throw GraphicsException( L"Failed to create index buffer.", String::Format(Str::CallFail, L"ID3D12Device::CreateCommittedResource()"), Dx12::ToString(hr) );
 }
 

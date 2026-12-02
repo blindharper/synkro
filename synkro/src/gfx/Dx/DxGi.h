@@ -19,10 +19,13 @@
 #include <gfx/IndexType.h>
 #include <gfx/ProgramDataType.h>
 #include <img/PixelFormat.h>
-#include <dxgi.h>
+#include <dxgi1_6.h>
+#include <dxgidebug.h>
 
 
 typedef HRESULT (WINAPI* LPCREATEDXGIFACTORY)( REFIID, void** );
+typedef HRESULT (WINAPI* LPCREATEDXGIFACTORY2)( UINT, REFIID, void** );
+typedef HRESULT (WINAPI* LPDXGIGETDEBUGINTERFACE1)( UINT, REFIID, void** );
 
 
 namespace synkro
