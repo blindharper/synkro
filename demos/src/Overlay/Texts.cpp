@@ -57,11 +57,39 @@ public:
 		ctrlTextFading->SetMode( AnimationMode::Loop );
 		ctrlTextFading->Start( true );
 
+		// Create ranged text.
+		_textRanged = font->CreateText( Color::Black, Point(1000, 300), L"I'm a ranged text!", Order::Highest, Order::High );
+		PtrTextRange range = _textRanged->CreateRange( 0, 3 );
+		range->SetOpacity( 0.5f );
+		range->SetColor( Color::DarkOliveGreen );
+		PtrTextRange range2 = _textRanged->CreateRange( 6, 6 );
+		PtrTextRange range3 = _textRanged->CreateRange( 13, 4 );
+		range3->SetColor( Color::Green );
+		PtrTextRangeAnimationController ctrlRange2 = range2->CreateAnimationController( nullptr, nullptr );
+		ctrlRange2->CreateColorTrack( AnimationTrack::ColorNoise );
+		ctrlRange2->SetMode( AnimationMode::Loop );
+		ctrlRange2->Start( true );
+
+		// Create colored text.
+		_textRainbow = font->CreateText( Color::White, Point(1200, 400), L"I'm a rainbow text!", Order::Highest, Order::High );
+		PtrTextRange range10 = _textRainbow->CreateRange( 0, 3 );
+		range10->SetGradient( ColorGradient(GradientType::Horizontal, Color::Red, Color::Orange) );
+		PtrTextRange range11 = _textRainbow->CreateRange( 3, 4 );
+		range11->SetGradient( ColorGradient(GradientType::Horizontal, Color::Orange, Color::Yellow) );
+		PtrTextRange range12 = _textRainbow->CreateRange( 7, 3 );
+		range12->SetGradient( ColorGradient(GradientType::Horizontal, Color::Yellow, Color::Green) );
+		PtrTextRange range13 = _textRainbow->CreateRange( 10, 3 );
+		range13->SetGradient( ColorGradient(GradientType::Horizontal, Color::Green, Color::Blue) );
+		PtrTextRange range14 = _textRainbow->CreateRange( 13, 3 );
+		range14->SetGradient( ColorGradient(GradientType::Horizontal, Color::Blue, Color::Indigo) );
+		PtrTextRange range15 = _textRainbow->CreateRange( 16, 3 );
+		range15->SetGradient( ColorGradient(GradientType::Horizontal, Color::Indigo, Color::Violet) );
+
 		// Create text pool.
 		PtrFont font2 = overlay->GetFont( L"pool" );
 		_textPool = overlay->CreateTextPool( font2, Order::AboveNormal, Order::Normal, 1000 );
 
-		_text = _textPool->CreateText( ColorGradient(GradientType::Horizontal, Color::Red, Color::RoyalBlue), Point(300, 50), L"This is a colored text in the pool." );
+		_text = _textPool->CreateText( ColorGradient(GradientType::Horizontal, Color::Red, Color::RoyalBlue), Point(300, 50), L"This is a colored text in the pool" );
 		PtrTextAnimationController ctrlText = _text->CreateAnimationController( nullptr, nullptr );
 		PtrKeyframedColorGradientTrack trackGradient = ctrlText->CreateColorGradientTrack();
 		trackGradient->SetKey( 0.0, ColorGradient(GradientType::Horizontal, Color::Red, Color::RoyalBlue) );
@@ -71,6 +99,8 @@ public:
 		ctrlText->Start( true );
 
 		_text2 = _textPool->CreateText( ColorGradient(GradientType::Vertical, Color::Lime, Color::Yellow), Point(350, 100), L"Another pool text" );
+		PtrTextRange range20 = _text2->CreateRange( 0, 7 );
+		range20->SetGradient( ColorGradient(GradientType::Vertical, Color::Yellow, Color::Lime) );
 		PtrTextAnimationController ctrlText2 = _text2->CreateAnimationController( nullptr, nullptr );
 		PtrWaveFloatTrack trackX = ctrlText2->CreateLocationXTrack( AnimationTrack::FloatWave )->AsWave();
 		trackX->SetType( WaveType::Sine );
@@ -115,6 +145,8 @@ public:
 		_textBlinking->Show( !active );
 		_ctrlTextBlinking->Pause( active );
 		_textFading->Show( !active );
+		_textRanged->Show( !active );
+		_textRainbow->Show( !active );
 		_textPool->Enable( !active );
 	}
 
@@ -124,6 +156,8 @@ private:
 	PtrText													_textBlinking;
 	PtrTextAnimationController								_ctrlTextBlinking;
 	PtrText													_textFading;
+	PtrText													_textRanged;
+	PtrText													_textRainbow;
 	PtrTextPool												_textPool;
 	PtrText													_text;
 	PtrText													_text2;

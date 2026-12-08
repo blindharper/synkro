@@ -45,7 +45,7 @@ public:
 	FontTemplate();
 
 	// Methods.
-	void													GetTextSize( const lang::String& text, lang::Size& size ) const;
+	void													GetTextSize( const lang::String& text, UInt start, UInt length, lang::Size& size ) const;
 	void													Prepare();
 
 private:

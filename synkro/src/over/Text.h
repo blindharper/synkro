@@ -19,7 +19,9 @@
 #include <core/ISynkroContext.h>
 #include <over/IText.h>
 #include <over/ITextAnimationController.h>
+#include <over/ITextRange.h>
 #include <over/IFont.h>
+#include <lang/Vector.h>
 #include <gfx/IGraphicsSystemEx.h>
 #include <gfx/IGraphicsDeviceEx.h>
 #include <gfx/IOverlayRenderObject.h>
@@ -50,6 +52,7 @@ public:
 
 	// IText methods.
 	ITextAnimationController*								CreateAnimationController( anim::IAnimationSet* animations, anim::AnimationListener* listener );
+	ITextRange*												CreateRange( UInt start, UInt length );
 	void													Show( Bool show );
 	void													Clear();
 	void													Wrap( Bool wrap );
@@ -70,6 +73,8 @@ public:
 	void													SetGroupOrder( const Order& order );
 	void													SetOrder( const Order& order );
 	void													SetText( const lang::String& text );
+	UInt													GetRangeCount() const;
+	ITextRange*												GetRange( UInt index ) const;
 	Bool													IsVisible() const;
 	Bool													IsWrapped() const;
 	Bool													IsRectEnabled() const;
@@ -92,6 +97,7 @@ private:
 	core::ISynkroContext*									_context;
 	P(gfx::IOverlayRenderObject)							_text;
 	P(ITextAnimationController)								_ctrlAnimation;
+	lang::Vector<P(ITextRange)>								_ranges;
 	P(gfx::IRect)											_scissor;
 	BaseFont*												_font;
 	Bool													_rectEnabled;

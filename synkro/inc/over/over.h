@@ -24,7 +24,9 @@
 #include <over/ISpriteAnimationController.h>
 #include <over/ITextPool.h>
 #include <over/IText.h>
+#include <over/ITextRange.h>
 #include <over/ITextAnimationController.h>
+#include <over/ITextRangeAnimationController.h>
 #include <over/ITextPoolAnimationController.h>
 
 
@@ -34,6 +36,8 @@
 #define PtrSpriteAnimationController P(synkro::over::ISpriteAnimationController)
 #define PtrText P(synkro::over::IText)
 #define PtrTextAnimationController P(synkro::over::ITextAnimationController)
+#define PtrTextRange P(synkro::over::ITextRange)
+#define PtrTextRangeAnimationController P(synkro::over::ITextRangeAnimationController)
 #define PtrTextPool P(synkro::over::ITextPool)
 #define PtrTextPoolAnimationController P(synkro::over::ITextPoolAnimationController)
 

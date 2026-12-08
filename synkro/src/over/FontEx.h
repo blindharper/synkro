@@ -15,19 +15,12 @@
 
 
 #include "config.h"
-#include <lang/Map.h>
 #include <lang/Vector.h>
 #include <over/IFont.h>
 #include "Overlay.h"
 #include "FontTemplate.h"
 #include "TextBuffer.h"
 #include "TextDesc.h"
-#include <gfx/IPrimitiveEx.h>
-#include <gfx/ITexture.h>
-#include <gfx/IResource.h>
-#include <gfx/IBlendState.h>
-#include <gfx/IBlendStateSet.h>
-#include <gfx/IRasterizerState.h>
 #include "BaseTextPool.h"
 #include "BaseFont.h"
 
@@ -55,6 +48,7 @@ public:
 	IText*													CreateText( const img::ColorGradient& gradient, const lang::Point& location, const lang::String& text );
 	IText*													CreateText( const img::Color& color, const lang::Point& location, const lang::String& text, const Order& groupOrder, const Order& order );
 	IText*													CreateText( const img::Color& color, const lang::Point& location, const lang::String& text );
+	void													GetTextSize( const lang::String& text, UInt start, UInt length, lang::Size& size ) const ;
 	void													GetTextSize( const lang::String& text, lang::Size& size ) const;
 	lang::String											GetFamily() const;
 	UInt													GetSize() const;
@@ -72,7 +66,6 @@ public:
 	UInt													GetTextCapacity( const lang::String& text );
 	gfx::IOverlayRenderObject*								CreateText( gfx::IOverlayRenderQueue* queue, UInt capacity, UInt order );
 	UInt													DrawText( const TextBuffer& buffer, const TextDesc& desc, UInt start );
-	void													UpdateColor( gfx::IOverlayRenderObject* obj, const img::Color& color, Float opacity );
 
 	// Other methods.
 	Bool													Call( BaseText* text );

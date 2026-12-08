@@ -20,6 +20,11 @@ SYNKRO_INLINE void Text::Clear()
 	SetText( lang::String::Empty );
 }
 
+SYNKRO_INLINE void Text::Wrap( Bool wrap )
+{
+	_desc.Wrapped = wrap;
+}
+
 SYNKRO_INLINE void Text::EnableRect( Bool enable )
 {
 	_rectEnabled = enable;
@@ -28,6 +33,11 @@ SYNKRO_INLINE void Text::EnableRect( Bool enable )
 		_scissor = _context->GetGraphicsSystem()->GetDevice()->CreateScissorRect( _desc.Rect.Left, _desc.Rect.Top, _desc.Rect.Right, _desc.Rect.Bottom );
 	}
 	_text->SetScissorRect( _rectEnabled ? _scissor : nullptr );
+}
+
+SYNKRO_INLINE void Text::EnableCenter( Bool enable )
+{
+	_desc.CenterEnabled = enable;
 }
 
 SYNKRO_INLINE void Text::SetRect( const lang::Rect& rect )
@@ -40,6 +50,61 @@ SYNKRO_INLINE void Text::SetRect( const lang::Rect& rect )
 		}
 		_desc.Rect = rect;
 	}
+}
+
+SYNKRO_INLINE void Text::SetCenter( const lang::Point& center )
+{
+	_desc.Center = center;
+}
+
+SYNKRO_INLINE void Text::SetLocation( const lang::Point& location )
+{
+	_desc.Location = location;
+}
+
+SYNKRO_INLINE void Text::SetLocationX( Int x )
+{
+	_desc.Location.X = x;
+}
+
+SYNKRO_INLINE void Text::SetLocationY( Int y )
+{
+	_desc.Location.Y = y;
+}
+
+SYNKRO_INLINE void Text::SetOrientation( Float orientation )
+{
+	_desc.Orientation = orientation;
+}
+
+SYNKRO_INLINE void Text::SetScale( Float scale )
+{
+	_desc.ScaleX = _desc.ScaleY = scale;
+}
+
+SYNKRO_INLINE void Text::SetScaleX( Float scale )
+{
+	_desc.ScaleX = scale;
+}
+
+SYNKRO_INLINE void Text::SetScaleY( Float scale )
+{
+	_desc.ScaleY = scale;
+}
+
+SYNKRO_INLINE void Text::SetGradient( const img::ColorGradient& gradient )
+{
+	_desc.Gradient = gradient;
+}
+
+SYNKRO_INLINE void Text::SetColor( const img::Color& color )
+{
+	_desc.Gradient.Start = _desc.Gradient.End = color;
+}
+
+SYNKRO_INLINE void Text::SetOpacity( Float opacity )
+{
+	_desc.Opacity = opacity;
 }
 
 SYNKRO_INLINE void Text::SetGroupOrder( const Order& order )
@@ -58,6 +123,21 @@ SYNKRO_INLINE void Text::SetOrder( const Order& order )
 		_groupOrder = order;
 		_text->SetOrder( Order::GetValue(_groupOrder, _order) );
 	}
+}
+
+SYNKRO_INLINE UInt Text::GetRangeCount() const
+{
+	return _ranges.Size();
+}
+
+SYNKRO_INLINE ITextRange* Text::GetRange( UInt index ) const
+{
+	assert( index < _ranges.Size() );
+
+	if ( index >= _ranges.Size() )
+		throw lang::OutOfRangeException( index, _ranges.Size() );
+
+	return _ranges[index];
 }
 
 SYNKRO_INLINE Bool Text::IsVisible() const

@@ -105,12 +105,12 @@ void FontTemplate::Prepare()
 	}
 }
 
-void FontTemplate::GetTextSize( const String& text, Size& size ) const
+void FontTemplate::GetTextSize( const String& text, UInt start, UInt length, Size& size ) const
 {
 	Float width = 0.0f; Float height = 0.0f;
 	Float x = 0.0f; Float y = 0.0f;
 	
-	for ( UInt i = 0; i < text.Length(); ++i )
+	for ( UInt i = start; i < start+length; ++i )
 	{
 		const Char ch = text[i];
 		if ( _glyphs.ContainsKey(ch) )

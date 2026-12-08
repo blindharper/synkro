@@ -25,6 +25,21 @@ SYNKRO_INLINE void PoolText::SetOrder( const Order& order )
 	// Do nothing.
 }
 
+SYNKRO_INLINE UInt PoolText::GetRangeCount() const
+{
+	return _ranges.Size();
+}
+
+SYNKRO_INLINE ITextRange* PoolText::GetRange( UInt index ) const
+{
+	assert( index < _ranges.Size() );
+
+	if ( index >= _ranges.Size() )
+		throw lang::OutOfRangeException( index, _ranges.Size() );
+
+	return _ranges[index];
+}
+
 SYNKRO_INLINE Bool PoolText::IsVisible() const
 {
 	return _visible;
@@ -82,7 +97,7 @@ SYNKRO_INLINE void PoolText::GetGradient( img::ColorGradient& gradient ) const
 
 SYNKRO_INLINE void PoolText::GetColor( img::Color& color ) const
 {
-	color = _desc.Color;
+	color = _desc.Gradient.Start;
 }
 
 SYNKRO_INLINE Float PoolText::GetOpacity() const

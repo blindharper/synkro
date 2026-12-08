@@ -1834,6 +1834,15 @@
     <Filter Include="core\Implementation\Configuration\Editor\Scene\Virus">
       <UniqueIdentifier>{906527da-d07a-46b0-a65b-29389b378fdd}</UniqueIdentifier>
     </Filter>
+    <Filter Include="over\Implementation\Text\Range">
+      <UniqueIdentifier>{a95b8255-da1b-43a6-8e6e-7e710de911f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="over\Interface\Text\Range">
+      <UniqueIdentifier>{f8f96561-ed15-4268-aa8a-f2df527925db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="over\Implementation\Text\Range\Controller">
+      <UniqueIdentifier>{999cdfe7-ea36-482f-b946-f6da8bc40af2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\synkro\src\lang\Encoding.h">
@@ -5436,6 +5445,21 @@
     <ClInclude Include="..\..\..\synkro\src\core\ConfigurationScene\VirusConfigurationScene.h">
       <Filter>core\Implementation\Configuration\Editor\Scene\Virus</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\over\TextRange.h">
+      <Filter>over\Implementation\Text\Range</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\inc\over\ITextRange.h">
+      <Filter>over\Interface\Text\Range</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\inc\over\ITextRangeAnimationController.h">
+      <Filter>over\Interface\Text\Range</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\over\TextRangeProperty.h">
+      <Filter>over\Implementation\Text\Range\Controller</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\over\TextRangeAnimationController.h">
+      <Filter>over\Implementation\Text\Range\Controller</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\..\synkro\src\lang\Stack.inl">
@@ -6401,6 +6425,9 @@
     </None>
     <None Include="..\..\..\synkro\src\scene\TriangleMeshSet.inl">
       <Filter>scene\Implementation\Node\Mesh\Triangle\Set</Filter>
+    </None>
+    <None Include="..\..\..\synkro\src\over\TextRange.inl">
+      <Filter>over\Implementation\Text\Range</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
@@ -7947,6 +7974,15 @@
     </ClCompile>
     <ClCompile Include="..\..\..\synkro\src\core\ConfigurationScene\VirusConfigurationScene.cpp">
       <Filter>core\Implementation\Configuration\Editor\Scene\Virus</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\over\TextRange.cpp">
+      <Filter>over\Implementation\Text\Range</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\over\TextRangeProperty.cpp">
+      <Filter>over\Implementation\Text\Range\Controller</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\over\TextRangeAnimationController.cpp">
+      <Filter>over\Implementation\Text\Range\Controller</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

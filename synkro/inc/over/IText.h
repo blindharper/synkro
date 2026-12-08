@@ -45,6 +45,15 @@ public:
 	virtual ITextAnimationController*						CreateAnimationController( anim::IAnimationSet* animations, anim::AnimationListener* listener ) = 0;
 
 	/**
+	 * Creates text range.
+	 * @param start Index of text character, indicating range start.
+	 * @param length Total number of characters in the range.
+	 * @exception Exception Failed to create text range.
+	 * @return Created range.
+	 */
+	virtual ITextRange*										CreateRange( UInt start, UInt length ) = 0;
+
+	/**
 	 * Sets text visibility.
 	 * @param show Set to true to make text visible, set to false to hide it.
 	 */
@@ -164,6 +173,19 @@ public:
 	virtual void											SetText( const lang::String& text ) = 0;
 
 	/**
+	 * Retrieves the number of ranges in the text.
+	 */
+	virtual UInt											GetRangeCount() const = 0;
+
+	/**
+	 * Retrieves text range by index.
+	 * @param index Index of the range to retrieve.
+	 * @return Requested text range.
+	 * @exception OutOfRangeException Index is out of range.
+	 */
+	virtual ITextRange*										GetRange( UInt index ) const = 0;
+
+	/**
 	 * Retrieves text visibility.
 	 * @return True if the text is visible, false otherwise.
 	 */
@@ -225,7 +247,7 @@ public:
 
 	/**
 	 * Retrieves text color.
-	 * @param [out] color Object color.
+	 * @param [out] color Text color.
 	 */
 	virtual void											GetColor( img::Color& color ) const = 0;
 

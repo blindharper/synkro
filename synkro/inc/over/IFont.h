@@ -83,6 +83,15 @@ public:
 	/**
 	 * Calculates the dimensions of the given text.
 	 * @param text Text to calculate the dimensions for.
+	 * @param start Position in the text indicating text range start.
+	 * @param length Text range length.
+	 * @param [out] size Text dimensions.
+	 */
+	virtual void											GetTextSize( const lang::String& text, UInt start, UInt length, lang::Size& size ) const = 0;
+
+	/**
+	 * Calculates the dimensions of the given text.
+	 * @param text Text to calculate the dimensions for.
 	 * @param [out] size Text dimensions.
 	 */
 	virtual void											GetTextSize( const lang::String& text, lang::Size& size ) const = 0;
