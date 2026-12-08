@@ -18,11 +18,7 @@
 #include <gfx/IProgram.h>
 #include <gfx/IProgramStage.h>
 #include <gfx/IVector2Stream.h>
-#include <gfx/IVector3Stream.h>
 #include <gfx/IVector4Stream.h>
-#include <gfx/IParameterSet.h>
-#include <gfx/IViewRenderWindowEx.h>
-#include <gfx/IFrameRenderWindowEx.h>
 #include <lang/GradientTypeConst.h>
 
 
@@ -89,9 +85,14 @@ IText* FontEx::CreateText( const Color& color, const Point& location, const Stri
 	return CreateText( color, location, text, Order::Normal, Order::Normal );
 }
 
+void FontEx::GetTextSize( const String& text, UInt start, UInt length, Size& size ) const
+{
+	_template->GetTextSize( text, start, length, size );
+}
+
 void FontEx::GetTextSize( const String& text, Size& size ) const
 {
-	_template->GetTextSize( text, size );
+	GetTextSize( text, 0, text.Length(), size);
 }
 
 void FontEx::AddText( BaseText* text )
@@ -149,7 +150,7 @@ IOverlayRenderObject* FontEx::CreateText( IOverlayRenderQueue* queue, UInt capac
 UInt FontEx::DrawText( const TextBuffer& buffer, const TextDesc& desc, UInt start )
 {
 	if ( !buffer.IsValid() || desc.Text.IsEmpty() || desc.Text.IsNull() )
-		return 0;	
+		return 0;
 
 	// Fill data streams.
 	Float x = desc.Location.X;
@@ -161,6 +162,9 @@ UInt FontEx::DrawText( const TextBuffer& buffer, const TextDesc& desc, UInt star
 	UInt glyphCount = 0;
 	Vector4 colors[6];
 
+	Bool wasInsideRange = false; Bool insideRange = false; Size rangeSize;
+	UInt oldRangeStart = 0; UInt rangeStart = none; UInt rangeLength = 0;
+	Int rangeLocationX = 0;
 	const UInt length = desc.Text.Length();
 	const Float x0 = desc.CenterEnabled ? desc.Center.X : x + 0.5f*desc.ScaleX*size.Width;
 	const Float y0 = desc.CenterEnabled ? desc.Center.Y : y + 0.5f*desc.ScaleY*size.Height;
@@ -168,17 +172,28 @@ UInt FontEx::DrawText( const TextBuffer& buffer, const TextDesc& desc, UInt star
 	const Float y00 = desc.CenterEnabled ? desc.Center.Y : y;
 	const Float s = Math::Sin( desc.Orientation );
 	const Float c = Math::Cos( desc.Orientation );
-	Double d1 = 0.0; Float r1 = 0.0f; Float g1 = 0.0f; Float b1 = 0.0f; Float a1 = 0.0f;
-	Double d2 = 0.0; Float r2 = 0.0f; Float g2 = 0.0f; Float b2 = 0.0f; Float a2 = 0.0f;
-	Char ch = L'\0';
+	Double d1 = 0.0; Float r1 = 0.0f; Float g1 = 0.0f; Float b1 = 0.0f;
+	Double d2 = 0.0; Float r2 = 0.0f; Float g2 = 0.0f; Float b2 = 0.0f; Float a = 0.0f;
+	Char ch = L'\0'; Color color = Color::White; ColorGradient gradient = ColorGradient();
 
 	for ( UInt i = 0; i < length; ++i )
 	{
 		ch = desc.Text[i];
-		a1 = desc.Opacity;
-		a2 = desc.Opacity;
 		if ( _template->_glyphs.ContainsKey(ch) )
 		{
+			a = desc.GetCharOpacity( i );
+			oldRangeStart = rangeStart;
+			insideRange = desc.GetCharRange( i, rangeStart, rangeLength );
+			if ( insideRange )
+			{
+				GetTextSize( desc.Text, rangeStart, rangeLength, rangeSize );
+			}
+			if ( oldRangeStart != rangeStart )
+			{
+				rangeLocationX = CastInt(x);
+			}
+			wasInsideRange = insideRange;
+
 			++glyphCount;
 			const RectF glyph = _template->_glyphs[ch];
 			const Float dx = _template->_imageWidth * glyph.Width();
@@ -230,53 +245,55 @@ UInt FontEx::DrawText( const TextBuffer& buffer, const TextDesc& desc, UInt star
 			buffer.StreamTexCoord->Write( coords, 6 );
 
 			// Set colors.
-			if ( desc.Gradient.Start != desc.Gradient.End )
+			desc.GetCharGradient( i, gradient );
+			if ( gradient.Start != gradient.End )
 			{
-				switch ( desc.Gradient.Type )
+				switch ( gradient.Type )
 				{
 					case GRADIENT_TYPE_HORIZONTAL:
-						d1 = (x-desc.Location.X)/size.Width;
-						r1 = Lerp( desc.Gradient.Start.R, desc.Gradient.End.R, d1 );
-						g1 = Lerp( desc.Gradient.Start.G, desc.Gradient.End.G, d1 );
-						b1 = Lerp( desc.Gradient.Start.B, desc.Gradient.End.B, d1 );
+						d1 = (x-(insideRange ? rangeLocationX : desc.Location.X))/(insideRange ? rangeSize.Width: size.Width);
+						r1 = Lerp( gradient.Start.R, gradient.End.R, d1 );
+						g1 = Lerp( gradient.Start.G, gradient.End.G, d1 );
+						b1 = Lerp( gradient.Start.B, gradient.End.B, d1 );
 
-						d2 = (x+dx-desc.Location.X)/size.Width;
-						r2 = Lerp( desc.Gradient.Start.R, desc.Gradient.End.R, d2 );
-						g2 = Lerp( desc.Gradient.Start.G, desc.Gradient.End.G, d2 );
-						b2 = Lerp( desc.Gradient.Start.B, desc.Gradient.End.B, d2 );
+						d2 = (x+dx-(insideRange ? rangeLocationX : desc.Location.X))/(insideRange ? rangeSize.Width: size.Width);
+						r2 = Lerp( gradient.Start.R, gradient.End.R, d2 );
+						g2 = Lerp( gradient.Start.G, gradient.End.G, d2 );
+						b2 = Lerp( gradient.Start.B, gradient.End.B, d2 );
 
-						colors[0] = Vector4( r1, g1, b1, a1 );
-						colors[1] = Vector4( r2, g2, b2, a2 );
-						colors[2] = Vector4( r2, g2, b2, a2 );
-						colors[3] = Vector4( r1, g1, b1, a1 );
-						colors[4] = Vector4( r2, g2, b2, a2 );
-						colors[5] = Vector4( r1, g1, b1, a1 );
+						colors[0] = Vector4( r1, g1, b1, a );
+						colors[1] = Vector4( r2, g2, b2, a );
+						colors[2] = Vector4( r2, g2, b2, a );
+						colors[3] = Vector4( r1, g1, b1, a );
+						colors[4] = Vector4( r2, g2, b2, a );
+						colors[5] = Vector4( r1, g1, b1, a );
 						break;
 
 					case GRADIENT_TYPE_VERTICAL:
 						d1 = (y-desc.Location.Y)/size.Height;
-						r1 = Lerp( desc.Gradient.Start.R, desc.Gradient.End.R, d1 );
-						g1 = Lerp( desc.Gradient.Start.G, desc.Gradient.End.G, d1 );
-						b1 = Lerp( desc.Gradient.Start.B, desc.Gradient.End.B, d1 );
+						r1 = Lerp( gradient.Start.R, gradient.End.R, d1 );
+						g1 = Lerp( gradient.Start.G, gradient.End.G, d1 );
+						b1 = Lerp( gradient.Start.B, gradient.End.B, d1 );
 
 						d2 = (y+dy-desc.Location.Y)/size.Height;
-						r2 = Lerp( desc.Gradient.Start.R, desc.Gradient.End.R, d2 );
-						g2 = Lerp( desc.Gradient.Start.G, desc.Gradient.End.G, d2 );
-						b2 = Lerp( desc.Gradient.Start.B, desc.Gradient.End.B, d2 );
+						r2 = Lerp( gradient.Start.R, gradient.End.R, d2 );
+						g2 = Lerp( gradient.Start.G, gradient.End.G, d2 );
+						b2 = Lerp( gradient.Start.B, gradient.End.B, d2 );
 
-						colors[0] = Vector4( r1, g1, b1, a1 );
-						colors[1] = Vector4( r1, g1, b1, a1 );
-						colors[2] = Vector4( r2, g2, b2, a2 );
-						colors[3] = Vector4( r1, g1, b1, a1 );
-						colors[4] = Vector4( r2, g2, b2, a2 );
-						colors[5] = Vector4( r2, g2, b2, a2 );
+						colors[0] = Vector4( r1, g1, b1, a );
+						colors[1] = Vector4( r1, g1, b1, a );
+						colors[2] = Vector4( r2, g2, b2, a );
+						colors[3] = Vector4( r1, g1, b1, a );
+						colors[4] = Vector4( r2, g2, b2, a );
+						colors[5] = Vector4( r2, g2, b2, a );
 						break;
 				}
 				buffer.StreamColor->Write( colors, 6 );
 			}
 			else
 			{
-				Vector4 col = ToVector( desc.Gradient.Start, desc.Opacity );
+				desc.GetCharColor( i, color );
+				Vector4 col = ToVector( color, a );
 				colors[0] = col;
 				colors[1] = col;
 				colors[2] = col;
@@ -327,17 +344,6 @@ UInt FontEx::DrawText( const TextBuffer& buffer, const TextDesc& desc, UInt star
 	}
 
 	return glyphCount;
-}
-
-void FontEx::UpdateColor( IOverlayRenderObject* obj, const Color& color, Float opacity )
-{
-	P(IVector4Stream) streamColor = (IVector4Stream*)obj->GetData()->GetVertexStream( DataStream::Color, 0 );
-	if ( streamColor->Open(OpenMode::Write) )
-	{
-		streamColor->SetPosition( 0 );
-		streamColor->Set( ToVector(color, opacity), obj->GetElementCount() );
-		streamColor->Close();
-	}
 }
 
 

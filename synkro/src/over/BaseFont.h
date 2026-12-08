@@ -35,7 +35,6 @@ public:
 	virtual UInt											GetTextCapacity( const lang::String& text ) = 0;
 	virtual gfx::IOverlayRenderObject*						CreateText( gfx::IOverlayRenderQueue* queue, UInt capacity, UInt order ) = 0;
 	virtual UInt											DrawText( const TextBuffer& buffer, const TextDesc& desc, UInt start ) = 0;
-	virtual void											UpdateColor( gfx::IOverlayRenderObject* obj, const img::Color& color, Float opacity ) = 0;
 };
 
 

@@ -13,6 +13,7 @@
 #include "config.h"
 #include "PoolText.h"
 #include "TextPool.h"
+#include "TextRange.h"
 #include "TextAnimationController.h"
 
 
@@ -39,6 +40,7 @@ namespace over
 PoolText::PoolText( BaseTextPool* pool, ISynkroContext* context, const ColorGradient& gradient, const Point& location, const String& text ) :
 	BaseTextImpl<BaseText>( pool ),
 	_context( context ),
+	_ranges( A(P(ITextRange)) ),
 	_desc( text, location, gradient ),
 	_visible( true ),
 	_start( 0 ),
@@ -51,6 +53,13 @@ PoolText::PoolText( BaseTextPool* pool, ISynkroContext* context, const ColorGrad
 ITextAnimationController* PoolText::CreateAnimationController( IAnimationSet* animations, AnimationListener* listener )
 {
 	return (_ctrlAnimation == nullptr) ? _ctrlAnimation = new TextAnimationController( this, _context->GetAnimationSystem(), animations, listener) : _ctrlAnimation;
+}
+
+ITextRange* PoolText::CreateRange( UInt start, UInt length )
+{
+	ITextRange* range = new TextRange( _context, &_desc, start, length );
+	_ranges.Add( range );
+	return range;
 }
 
 void PoolText::Show( Bool show )

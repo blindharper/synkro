@@ -13,7 +13,9 @@
 #include "config.h"
 #include "Text.h"
 #include "TextAnimationController.h"
+#include "TextRange.h"
 #include "FontEx.h"
+#include <gfx/IPrimitiveEx.h>
 
 
 //------------------------------------------------------------------------------
@@ -39,6 +41,7 @@ namespace over
 Text::Text( BaseTextPool* pool, BaseFont* font, ISynkroContext* context, IOverlayRenderQueue* queue, const Order& groupOrder, const Order& order, const Point& location, const String& text, const ColorGradient& gradient ) :	
 	BaseTextImpl<BaseText>( pool ),
 	_context( context ),
+	_ranges( A(P(ITextRange)) ),
 	_font( font ),
 	_rectEnabled( false ),
 	_desc( text, location, gradient ),
@@ -55,125 +58,11 @@ ITextAnimationController* Text::CreateAnimationController( IAnimationSet* animat
 	return (_ctrlAnimation == nullptr) ? _ctrlAnimation = new TextAnimationController( this, _context->GetAnimationSystem(), animations, listener) : _ctrlAnimation;
 }
 
-void Text::Wrap( Bool wrap )
+ITextRange* Text::CreateRange( UInt start, UInt length )
 {
-	if ( wrap != _desc.Wrapped )
-	{
-		_desc.Wrapped = wrap;
-		Update();
-	}
-}
-
-void Text::EnableCenter( Bool enable )
-{
-	if ( enable != _desc.CenterEnabled )
-	{
-		_desc.CenterEnabled = enable;
-		Update();
-	}
-}
-
-void Text::SetCenter( const Point& center )
-{
-	if ( center != _desc.Center )
-	{
-		_desc.Center = center;
-		Update();
-	}
-}
-
-void Text::SetLocation( const Point& location )
-{
-	if ( location != _desc.Location )
-	{		
-		_desc.Location = location;
-		Update();
-	}
-}
-
-void Text::SetLocationX( Int x )
-{
-	if ( x != _desc.Location.X )
-	{		
-		_desc.Location.X = x;
-		Update();
-	}
-}
-
-void Text::SetLocationY( Int y )
-{
-	if ( y != _desc.Location.Y )
-	{		
-		_desc.Location.Y = y;
-		Update();
-	}
-}
-
-void Text::SetOrientation( Float orientation )
-{
-	if ( orientation != _desc.Orientation )
-	{
-		_desc.Orientation = orientation;
-		Update();
-	}
-}
-
-void Text::SetScale( Float scale )
-{
-	if ( (scale != _desc.ScaleX) || (scale != _desc.ScaleY) )
-	{
-		_desc.ScaleX = _desc.ScaleY = scale;
-		Update();
-	}
-}
-
-void Text::SetScaleX( Float scale )
-{
-	if ( scale != _desc.ScaleX )
-	{
-		_desc.ScaleX = scale;
-		Update();
-	}
-}
-
-void Text::SetScaleY( Float scale )
-{
-	if ( scale != _desc.ScaleY )
-	{
-		_desc.ScaleY = scale;
-		Update();
-	}
-}
-
-void Text::SetGradient( const ColorGradient& gradient )
-{
-	if ( gradient != _desc.Gradient )
-	{
-		_desc.Gradient = gradient;
-		Update();
-	}
-}
-
-void Text::SetColor( const Color& color )
-{
-	if ( color != _desc.Color )
-	{
-		LOCK( _mutex );
-
-		_desc.Gradient.Start = _desc.Gradient.End = _desc.Color = color;
-		_font->UpdateColor( _text, _desc.Color, _desc.Opacity );
-	}
-}
-
-void Text::SetOpacity( Float opacity )
-{
-	if ( opacity != _desc.Opacity )
-	{
-		LOCK( _mutex );
-
-		_desc.Opacity = opacity;
-		_font->UpdateColor( _text, _desc.Color, _desc.Opacity );
-	}
+	ITextRange* range = new TextRange( _context, &_desc, start, length );
+	_ranges.Add( range );
+	return range;
 }
 
 void Text::SetText( const String& text )

@@ -345,6 +345,8 @@ iface IText;
 iface ITextAnimationController;
 iface ITextPool;
 iface ITextPoolAnimationController;
+iface ITextRange;
+iface ITextRangeAnimationController;
 
 } // over
 

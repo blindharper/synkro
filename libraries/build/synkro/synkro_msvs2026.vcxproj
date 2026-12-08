@@ -626,6 +626,8 @@ del "$(OutDir)$(TargetName).ilk"</Command>
     <ClInclude Include="..\..\..\synkro\inc\net\NetworkSystem.h" />
     <ClInclude Include="..\..\..\synkro\inc\over\ITextAnimationController.h" />
     <ClInclude Include="..\..\..\synkro\inc\over\ITextPoolAnimationController.h" />
+    <ClInclude Include="..\..\..\synkro\inc\over\ITextRange.h" />
+    <ClInclude Include="..\..\..\synkro\inc\over\ITextRangeAnimationController.h" />
     <ClInclude Include="..\..\..\synkro\inc\phys\ForceMode.h" />
     <ClInclude Include="..\..\..\synkro\inc\phys\IActor.h" />
     <ClInclude Include="..\..\..\synkro\inc\phys\IDynamicActor.h" />
@@ -1035,6 +1037,9 @@ del "$(OutDir)$(TargetName).ilk"</Command>
     <ClInclude Include="..\..\..\synkro\src\over\TextPoolAnimationController.h" />
     <ClInclude Include="..\..\..\synkro\src\over\TextPoolProperty.h" />
     <ClInclude Include="..\..\..\synkro\src\over\TextProperty.h" />
+    <ClInclude Include="..\..\..\synkro\src\over\TextRange.h" />
+    <ClInclude Include="..\..\..\synkro\src\over\TextRangeAnimationController.h" />
+    <ClInclude Include="..\..\..\synkro\src\over\TextRangeProperty.h" />
     <ClInclude Include="..\..\..\synkro\src\phys\DynamicActor.h" />
     <ClInclude Include="..\..\..\synkro\src\phys\PhysicsEnvironment.h" />
     <ClInclude Include="..\..\..\synkro\src\phys\PhysicsEnvironmentImpl.h" />
@@ -1632,6 +1637,7 @@ del "$(OutDir)$(TargetName).ilk"</Command>
     <None Include="..\..\..\synkro\src\gfx\BaseSceneRenderObjectImpl.inl" />
     <None Include="..\..\..\synkro\src\gfx\PointRenderObject.inl" />
     <None Include="..\..\..\synkro\src\gfx\SceneRenderObjectImpl.inl" />
+    <None Include="..\..\..\synkro\src\over\TextRange.inl" />
     <None Include="..\..\..\synkro\src\phys\PhysicsEnvironmentImpl.inl" />
     <None Include="..\..\..\synkro\src\phys\PhysicsMaterialImpl.inl" />
     <None Include="..\..\..\synkro\src\phys\PhysicsSystemEx.inl" />
@@ -1959,6 +1965,9 @@ del "$(OutDir)$(TargetName).ilk"</Command>
     <ClCompile Include="..\..\..\synkro\src\gfx\PointRenderObject.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\PointRenderQueue.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\SceneRenderObjectEx.cpp" />
+    <ClCompile Include="..\..\..\synkro\src\over\TextRange.cpp" />
+    <ClCompile Include="..\..\..\synkro\src\over\TextRangeAnimationController.cpp" />
+    <ClCompile Include="..\..\..\synkro\src\over\TextRangeProperty.cpp" />
     <ClCompile Include="..\..\..\synkro\src\phys\DynamicActor.cpp" />
     <ClCompile Include="..\..\..\synkro\src\phys\PhysicsEnvironment.cpp" />
     <ClCompile Include="..\..\..\synkro\src\phys\PhysicsMaterial.cpp" />
