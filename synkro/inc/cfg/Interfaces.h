@@ -209,6 +209,7 @@ iface IMatrix4x4Stream;
 iface IOverlayRenderObject;
 iface IOverlayRenderQueue;
 iface IParameterSet;
+iface IPipelineState;
 iface IPlainDepthTexture;
 iface IPlainRenderMap;
 iface IPlainRenderTexture;

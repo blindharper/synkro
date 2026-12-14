@@ -180,6 +180,11 @@ IRect* Dx11GraphicsDevice::CreateScissorRect( Int left, Int top, Int right, Int 
 	return new Dx11ScissorRect( this, left, top, right, bottom );
 }
 
+IPipelineState* Dx11GraphicsDevice::CreatePipelineState()
+{
+	throw Exception( L"Dx11GraphicsDevice::CreatePipelineState() not implemented!" );
+}
+
 Bool Dx11GraphicsDevice::IsSupported( const PixelFormat& format ) const
 {
 	UINT support;

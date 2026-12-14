@@ -79,6 +79,7 @@ public:
 	IPrimitive*												CreatePrimitive( IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool interleaved, Bool adjacency );
 	IProgram*												CreateProgram( IProgram* parent, IDataFormat* inputFormat, IDataFormat* outputFormat, io::IStream* vertexProgram, io::IStream* hullProgram, io::IStream* domainProgram, io::IStream* geometryProgram, io::IStream* pixelProgram );
 	IRect*													CreateScissorRect( Int left, Int top, Int right, Int bottom );
+	IPipelineState*											CreatePipelineState();
 	Bool													IsSupported( const img::PixelFormat& format ) const;
 	IBlendStateSet*											GetBlendStates() const;
 	IDepthStencilState*										GetDepthStencilState() const;

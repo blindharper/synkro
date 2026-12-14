@@ -61,6 +61,15 @@
     <Filter Include="GraphicsSystem\DirectX12\Program">
       <UniqueIdentifier>{ee76f31c-5e1f-41d9-9537-024f815fff05}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\PipelineState">
+      <UniqueIdentifier>{915d972c-8df2-478a-aeaf-d5d32406f338}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\Primitive">
+      <UniqueIdentifier>{4e787f83-0b33-4e94-a456-8e4c9700adc0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\DataBuffer\Output">
+      <UniqueIdentifier>{7928895c-af73-4bd1-9c1d-ee9d15a88fe0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\synkro.gfx.dx12\synkro.gfx.dx12.cpp" />
@@ -99,6 +108,27 @@
     </ClCompile>
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12VertexBufferSet.cpp">
       <Filter>GraphicsSystem\DirectX12\DataBuffer\Vertex</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12PipelineState.cpp">
+      <Filter>GraphicsSystem\DirectX12\PipelineState</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12Program.cpp">
+      <Filter>GraphicsSystem\DirectX12\Program</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12Include.cpp">
+      <Filter>GraphicsSystem\DirectX12\Program</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ProgramStage.cpp">
+      <Filter>GraphicsSystem\DirectX12\Program</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12Primitive.cpp">
+      <Filter>GraphicsSystem\DirectX12\Primitive</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBuffer.cpp">
+      <Filter>GraphicsSystem\DirectX12\DataBuffer\Output</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBufferSet.cpp">
+      <Filter>GraphicsSystem\DirectX12\DataBuffer\Output</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -144,6 +174,27 @@
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12VertexBufferSet.h">
       <Filter>GraphicsSystem\DirectX12\DataBuffer\Vertex</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12PipelineState.h">
+      <Filter>GraphicsSystem\DirectX12\PipelineState</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12Program.h">
+      <Filter>GraphicsSystem\DirectX12\Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12Include.h">
+      <Filter>GraphicsSystem\DirectX12\Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12ProgramStage.h">
+      <Filter>GraphicsSystem\DirectX12\Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12Primitive.h">
+      <Filter>GraphicsSystem\DirectX12\Primitive</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBuffer.h">
+      <Filter>GraphicsSystem\DirectX12\DataBuffer\Output</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBufferSet.h">
+      <Filter>GraphicsSystem\DirectX12\DataBuffer\Output</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\src\synkro.gfx.dx12\factories.inl" />
@@ -159,6 +210,18 @@
     </None>
     <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12VertexBufferSet.inl">
       <Filter>GraphicsSystem\DirectX12\DataBuffer\Vertex</Filter>
+    </None>
+    <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12Program.inl">
+      <Filter>GraphicsSystem\DirectX12\Program</Filter>
+    </None>
+    <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12Primitive.inl">
+      <Filter>GraphicsSystem\DirectX12\Primitive</Filter>
+    </None>
+    <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBuffer.inl">
+      <Filter>GraphicsSystem\DirectX12\DataBuffer\Output</Filter>
+    </None>
+    <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBufferSet.inl">
+      <Filter>GraphicsSystem\DirectX12\DataBuffer\Output</Filter>
     </None>
   </ItemGroup>
 </Project>

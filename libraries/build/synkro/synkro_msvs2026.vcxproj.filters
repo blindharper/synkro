@@ -1843,6 +1843,9 @@
     <Filter Include="over\Implementation\Text\Range\Controller">
       <UniqueIdentifier>{999cdfe7-ea36-482f-b946-f6da8bc40af2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="gfx\Implementation\PipelineState">
+      <UniqueIdentifier>{5c75c442-30e7-480f-a0cc-4bf192f1daea}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\synkro\src\lang\Encoding.h">
@@ -5460,6 +5463,12 @@
     <ClInclude Include="..\..\..\synkro\src\over\TextRangeAnimationController.h">
       <Filter>over\Implementation\Text\Range\Controller</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\synkro\inc\gfx\IPipelineState.h">
+      <Filter>gfx\Interface\RenderState</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\PipelineStateImpl.h">
+      <Filter>gfx\Implementation\PipelineState</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\..\synkro\src\lang\Stack.inl">
@@ -6428,6 +6437,9 @@
     </None>
     <None Include="..\..\..\synkro\src\over\TextRange.inl">
       <Filter>over\Implementation\Text\Range</Filter>
+    </None>
+    <None Include="..\..\..\synkro\src\gfx\PipelineStateImpl.inl">
+      <Filter>gfx\Implementation\PipelineState</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>

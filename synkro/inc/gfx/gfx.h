@@ -23,6 +23,7 @@
 #include <gfx/IPlainRenderTexture.h>
 #include <gfx/IDataFormatEx.h>
 #include <gfx/IProgram.h>
+#include <gfx/IPipelineState.h>
 #include <gfx/IFrameRenderWindowEx.h>
 #include <gfx/IViewRenderWindowEx.h>
 #include <gfx/IVirtualRenderWindow.h>

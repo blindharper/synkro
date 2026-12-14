@@ -52,5 +52,6 @@
 { L"RasterizerStateBindFail",		L"Failed to bind rasterizer state." },
 { L"SamplerStateCreateFail",		L"Failed to create sampler state." },
 { L"SamplerStateBindFail",			L"Failed to bind sampler state." },
+{ L"PipelineStateCreateFail",		L"Failed to create pipeline state." },
 
 { L"NetworkDeviceDetected",			L"Network device detected: {0}." },

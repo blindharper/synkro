@@ -93,6 +93,7 @@ const Char* Str::RasterizerStateCreateFail = nullptr;
 const Char* Str::RasterizerStateBindFail = nullptr;
 const Char* Str::SamplerStateCreateFail = nullptr;
 const Char* Str::SamplerStateBindFail = nullptr;
+const Char* Str::PipelineStateCreateFail = nullptr;
 
 const Char* Str::NetworkDeviceDetected = nullptr;
 
@@ -153,6 +154,7 @@ void Str::RegisterString( const Char* name, const Char* value )
 	SYNKRO_STR( RasterizerStateBindFail );
 	SYNKRO_STR( SamplerStateCreateFail );
 	SYNKRO_STR( SamplerStateBindFail );
+	SYNKRO_STR( PipelineStateCreateFail );
 	
 	SYNKRO_STR( NetworkDeviceDetected );
 }

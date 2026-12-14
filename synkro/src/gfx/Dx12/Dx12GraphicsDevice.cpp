@@ -17,6 +17,7 @@
 #include "Dx12PlainTexture.h"
 #include "Dx12StructuredBuffer.h"
 #include "Dx12ScissorRect.h"
+#include "Dx12PipelineState.h"
 #include "Dx12.h"
 #include <gfx/GraphicsException.h>
 #include <gfx/Dx/DxGi.h>
@@ -45,6 +46,7 @@ namespace gfx
 
 Dx12GraphicsDevice::Dx12GraphicsDevice( IDXGIFactory4* factory, IUnknown* adapter, GraphicsDeviceDesc& desc, ILog* log) :
 	GraphicsDeviceImpl<IGraphicsDevice>( desc, log ),
+	_level( D3D_FEATURE_LEVEL_11_0 ),
 	_factory( factory ),
 	_device( nullptr ),
 	_rtvHeap( nullptr ),
@@ -58,7 +60,7 @@ Dx12GraphicsDevice::Dx12GraphicsDevice( IDXGIFactory4* factory, IUnknown* adapte
 	if ( (Dx12::CreateDevice == nullptr) || FAILED(hr = Dx12::CreateDevice(adapter, D3D_FEATURE_LEVEL_11_0, __uuidof(ID3D12Device), (void**)&_device)) )
 		throw GraphicsException( Str::GraphicsDeviceFail, String::Format(Str::CallFail, L"D3D12CreateDevice()"), Dx12::ToString(hr) );
 
-	LogInfo( MessagePriority::Normal, Formatter::Format(L"Device feature level: 0x{0,x}", D3D_FEATURE_LEVEL_11_0) );
+	LogInfo( MessagePriority::Normal, Formatter::Format(L"Device feature level: 0x{0,x}", _level) );
 
 	// Create render target views descriptor heap.
 	D3D12_DESCRIPTOR_HEAP_DESC rtvHeapDesc = {};
@@ -75,9 +77,6 @@ Dx12GraphicsDevice::Dx12GraphicsDevice( IDXGIFactory4* factory, IUnknown* adapte
 	srvHeapDesc.Flags			= D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE;
 	if ( FAILED(hr = _device->CreateDescriptorHeap(&srvHeapDesc, __uuidof(ID3D12DescriptorHeap), (void**)&_srvHeap)) )
 		throw GraphicsException( Str::GraphicsDeviceFail, String::Format(Str::CallFail, L"ID3D12Device::CreateDescriptorHeap()"), Dx12::ToString(hr) );
-
-	// TODO: Remove!!!
-	D3D12_GRAPHICS_PIPELINE_STATE_DESC pso;
 }
 
 Dx12GraphicsDevice::~Dx12GraphicsDevice()
@@ -198,6 +197,11 @@ IProgram* Dx12GraphicsDevice::CreateProgram( IProgram* parent, IDataFormat* inpu
 		_programDir = vertexProgram->GetDirectory();
 	}*/
 	return nullptr; // TODO: return new Dx12Program( this, parent, inputFormat, outputFormat, vertexProgram, hullProgram, domainProgram, geometryProgram, pixelProgram );
+}
+
+IPipelineState* Dx12GraphicsDevice::CreatePipelineState()
+{
+	return new Dx12PipelineState( _device, nullptr );
 }
 
 IRect* Dx12GraphicsDevice::CreateScissorRect( Int left, Int top, Int right, Int bottom )

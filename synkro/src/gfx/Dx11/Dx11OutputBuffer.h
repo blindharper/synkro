@@ -30,7 +30,7 @@ namespace gfx
 {
 
 
-// DirectX 10 output buffer implementation.
+// DirectX 11 output buffer implementation.
 class Dx11OutputBuffer :
 	public core::ObjectImpl<IDataBuffer>
 {
