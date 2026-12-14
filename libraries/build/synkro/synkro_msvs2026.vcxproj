@@ -575,6 +575,7 @@ del "$(OutDir)$(TargetName).ilk"</Command>
     <ClInclude Include="..\..\..\synkro\inc\gfx\ILineRenderQueue.h" />
     <ClInclude Include="..\..\..\synkro\inc\gfx\IOverlayRenderObject.h" />
     <ClInclude Include="..\..\..\synkro\inc\gfx\IOverlayRenderQueue.h" />
+    <ClInclude Include="..\..\..\synkro\inc\gfx\IPipelineState.h" />
     <ClInclude Include="..\..\..\synkro\inc\gfx\IPlainDepthTexture.h" />
     <ClInclude Include="..\..\..\synkro\inc\gfx\IPlainRenderMap.h" />
     <ClInclude Include="..\..\..\synkro\inc\gfx\IPointRenderObject.h" />
@@ -958,6 +959,7 @@ del "$(OutDir)$(TargetName).ilk"</Command>
     <ClInclude Include="..\..\..\synkro\src\gfx\OverlayRenderMap.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\OverlayRenderObject.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\OverlayRenderQueue.h" />
+    <ClInclude Include="..\..\..\synkro\src\gfx\PipelineStateImpl.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\PlainDepthTexture.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\PlainDepthTextureImpl.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\PlainRenderMap.h" />
@@ -1635,6 +1637,7 @@ del "$(OutDir)$(TargetName).ilk"</Command>
   <ItemGroup>
     <None Include="..\..\..\synkro\inc\lang\Formattable.inl" />
     <None Include="..\..\..\synkro\src\gfx\BaseSceneRenderObjectImpl.inl" />
+    <None Include="..\..\..\synkro\src\gfx\PipelineStateImpl.inl" />
     <None Include="..\..\..\synkro\src\gfx\PointRenderObject.inl" />
     <None Include="..\..\..\synkro\src\gfx\SceneRenderObjectImpl.inl" />
     <None Include="..\..\..\synkro\src\over\TextRange.inl" />

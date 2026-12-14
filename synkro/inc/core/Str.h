@@ -202,6 +202,9 @@ public:
 	/** Failed to bind sampler state. */
 	static const Char* SamplerStateBindFail;
 
+	/** Failed to create pipeline state. */
+	static const Char* PipelineStateCreateFail;
+
 	//--------------------------------------------------------------------------
 	// Network
 	//--------------------------------------------------------------------------

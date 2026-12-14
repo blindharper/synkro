@@ -202,6 +202,12 @@ IProgram* GraphicsDevice::CreateProgram( IProgram* parent, IDataFormat* inputFor
 	return _device->CreateProgram( parent, inputFormat, outputFormat, vertexProgram, hullProgram, domainProgram, geometryProgram, pixelProgram );
 }
 
+IPipelineState* GraphicsDevice::CreatePipelineState()
+{
+	// TODO:
+	throw Exception( L"GraphicsDevice::CreatePipelineState() not implemented!" );
+}
+
 IRect* GraphicsDevice::CreateScissorRect( Int left, Int top, Int right, Int bottom )
 {
 	return new RectEx( _device->CreateScissorRect(left, top, right, bottom) );

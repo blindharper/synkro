@@ -410,8 +410,15 @@ del "$(OutDir)$(TargetName).lib"</Command>
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12FrameRenderWindow.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12GraphicsDevice.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12GraphicsSystem.cpp" />
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12Include.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12IndexBuffer.cpp" />
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBuffer.cpp" />
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBufferSet.cpp" />
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12PipelineState.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12PlainTexture.cpp" />
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12Primitive.cpp" />
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12Program.cpp" />
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ProgramStage.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ScissorRect.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12StructuredBuffer.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12VertexBuffer.cpp" />
@@ -428,8 +435,15 @@ del "$(OutDir)$(TargetName).lib"</Command>
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12GraphicsDevice.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12GraphicsSystem.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12GraphicsSystemFactory.h" />
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12Include.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12IndexBuffer.h" />
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBuffer.h" />
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBufferSet.h" />
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12PipelineState.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12PlainTexture.h" />
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12Primitive.h" />
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12Program.h" />
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12ProgramStage.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12ScissorRect.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12StructuredBuffer.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12VertexBuffer.h" />
@@ -440,6 +454,10 @@ del "$(OutDir)$(TargetName).lib"</Command>
   <ItemGroup>
     <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12FrameRenderWindow.inl" />
     <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12IndexBuffer.inl" />
+    <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBuffer.inl" />
+    <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBufferSet.inl" />
+    <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12Primitive.inl" />
+    <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12Program.inl" />
     <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12VertexBufferSet.inl" />
     <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12ViewRenderWindow.inl" />
     <None Include="..\..\src\synkro.gfx.dx12\factories.inl" />

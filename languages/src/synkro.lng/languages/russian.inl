@@ -52,5 +52,6 @@
 { L"RasterizerStateBindFail",		L"Не удалось активизировать состояние растеризации." },
 { L"SamplerStateCreateFail",		L"Не удалось создать состояние сэмплера." },
 { L"SamplerStateBindFail",			L"Не удалось активизировать состояние сэмплера." },
+{ L"PipelineStateCreateFail",		L"Не удалось создать состояние конвейера." },
 
 { L"NetworkDeviceDetected",			L"Обнаружено сетевое устройство: {0}." },

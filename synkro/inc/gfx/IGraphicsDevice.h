@@ -242,6 +242,12 @@ public:
 	virtual IRect*											CreateScissorRect( Int left, Int top, Int right, Int bottom ) = 0;
 
 	/**
+	 * Creates default pipeline state.
+	 * @return Created state.
+	 */
+	virtual IPipelineState*									CreatePipelineState() = 0;
+
+	/**
 	 * Tests if the device supports given pixel format.
 	 * @param format Pixel format to test.
 	 * @return True, if the device supports pixel format, false otherwise.
