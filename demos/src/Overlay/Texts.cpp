@@ -73,17 +73,48 @@ public:
 		// Create colored text.
 		_textRainbow = font->CreateText( Color::White, Point(1200, 400), L"I'm a rainbow text!", Order::Highest, Order::High );
 		PtrTextRange range10 = _textRainbow->CreateRange( 0, 3 );
-		range10->SetGradient( ColorGradient(GradientType::Horizontal, Color::Red, Color::Orange) );
+		PtrTextRangeAnimationController ctrlRange10 = range10->CreateAnimationController( nullptr, nullptr );
+		PtrKeyframedColorGradientTrack trackRange10 = ctrlRange10->CreateColorGradientTrack();
+		trackRange10->SetKey( 0.0, ColorGradient(GradientType::Horizontal, Color::Red, Color::Orange) );
+		trackRange10->SetKey( 1.0, ColorGradient(GradientType::Horizontal, Color::Orange, Color::Yellow) );
+		trackRange10->SetKey( 2.0, ColorGradient(GradientType::Horizontal, Color::Yellow, Color::Green) );
+		trackRange10->SetKey( 3.0, ColorGradient(GradientType::Horizontal, Color::Green, Color::Blue) );
+		trackRange10->SetKey( 4.0, ColorGradient(GradientType::Horizontal, Color::Blue, Color::Indigo) );
+		trackRange10->SetKey( 5.0, ColorGradient(GradientType::Horizontal, Color::Indigo, Color::Violet) );
+		trackRange10->SetKey( 6.0, ColorGradient(GradientType::Horizontal, Color::Violet, Color::Red) );
+		trackRange10->SetKey( 7.0, ColorGradient(GradientType::Horizontal, Color::Red, Color::Orange) );
+		ctrlRange10->SetMode( AnimationMode::Loop );
+		ctrlRange10->Start( true );
+
 		PtrTextRange range11 = _textRainbow->CreateRange( 3, 4 );
-		range11->SetGradient( ColorGradient(GradientType::Horizontal, Color::Orange, Color::Yellow) );
+		PtrTextRangeAnimationController ctrlRange11 = range11->CreateAnimationController( ctrlRange10->GetAnimations(), nullptr );
+		ctrlRange11->SetOffset( 1.0 );
+		ctrlRange11->SetMode( AnimationMode::Loop );
+		ctrlRange11->Start( true );
+
 		PtrTextRange range12 = _textRainbow->CreateRange( 7, 3 );
-		range12->SetGradient( ColorGradient(GradientType::Horizontal, Color::Yellow, Color::Green) );
+		PtrTextRangeAnimationController ctrlRange12 = range12->CreateAnimationController( ctrlRange10->GetAnimations(), nullptr );
+		ctrlRange12->SetOffset( 2.0 );
+		ctrlRange12->SetMode( AnimationMode::Loop );
+		ctrlRange12->Start( true );
+
 		PtrTextRange range13 = _textRainbow->CreateRange( 10, 3 );
-		range13->SetGradient( ColorGradient(GradientType::Horizontal, Color::Green, Color::Blue) );
+		PtrTextRangeAnimationController ctrlRange13 = range13->CreateAnimationController( ctrlRange10->GetAnimations(), nullptr );
+		ctrlRange13->SetOffset( 3.0 );
+		ctrlRange13->SetMode( AnimationMode::Loop );
+		ctrlRange13->Start( true );
+
 		PtrTextRange range14 = _textRainbow->CreateRange( 13, 3 );
-		range14->SetGradient( ColorGradient(GradientType::Horizontal, Color::Blue, Color::Indigo) );
+		PtrTextRangeAnimationController ctrlRange14 = range14->CreateAnimationController( ctrlRange10->GetAnimations(), nullptr );
+		ctrlRange14->SetOffset( 4.0 );
+		ctrlRange14->SetMode( AnimationMode::Loop );
+		ctrlRange14->Start( true );
+
 		PtrTextRange range15 = _textRainbow->CreateRange( 16, 3 );
-		range15->SetGradient( ColorGradient(GradientType::Horizontal, Color::Indigo, Color::Violet) );
+		PtrTextRangeAnimationController ctrlRange15 = range15->CreateAnimationController( ctrlRange10->GetAnimations(), nullptr );
+		ctrlRange15->SetOffset( 5.0 );
+		ctrlRange15->SetMode( AnimationMode::Loop );
+		ctrlRange15->Start( true );
 
 		// Create text pool.
 		PtrFont font2 = overlay->GetFont( L"pool" );
