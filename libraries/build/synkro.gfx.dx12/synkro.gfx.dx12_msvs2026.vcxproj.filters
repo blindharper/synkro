@@ -70,6 +70,15 @@
     <Filter Include="GraphicsSystem\DirectX12\DataBuffer\Output">
       <UniqueIdentifier>{7928895c-af73-4bd1-9c1d-ee9d15a88fe0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\Parameter">
+      <UniqueIdentifier>{67a7d2a4-2789-4a95-84ad-0c4fb02a766e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\Resource\Buffer\Typed">
+      <UniqueIdentifier>{176a6ccb-e31b-43f6-8fc5-ceb77390bd15}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GraphicsSystem\DirectX12\Resource\Set">
+      <UniqueIdentifier>{bae0613b-ab24-422b-a420-912f30a81515}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\synkro.gfx.dx12\synkro.gfx.dx12.cpp" />
@@ -129,6 +138,18 @@
     </ClCompile>
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBufferSet.cpp">
       <Filter>GraphicsSystem\DirectX12\DataBuffer\Output</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ParameterSet.cpp">
+      <Filter>GraphicsSystem\DirectX12\Parameter</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ProgramParam.cpp">
+      <Filter>GraphicsSystem\DirectX12\Parameter</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12TypedBuffer.cpp">
+      <Filter>GraphicsSystem\DirectX12\Resource\Buffer\Typed</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ResourceSet.cpp">
+      <Filter>GraphicsSystem\DirectX12\Resource\Set</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -195,6 +216,24 @@
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBufferSet.h">
       <Filter>GraphicsSystem\DirectX12\DataBuffer\Output</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12ParameterSet.h">
+      <Filter>GraphicsSystem\DirectX12\Parameter</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12ProgramParam.h">
+      <Filter>GraphicsSystem\DirectX12\Parameter</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12TypedBuffer.h">
+      <Filter>GraphicsSystem\DirectX12\Resource\Buffer\Typed</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12Resource.h">
+      <Filter>GraphicsSystem\DirectX12\Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12ResourceImpl.h">
+      <Filter>GraphicsSystem\DirectX12\Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12ResourceSet.h">
+      <Filter>GraphicsSystem\DirectX12\Resource\Set</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\src\synkro.gfx.dx12\factories.inl" />
@@ -222,6 +261,12 @@
     </None>
     <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBufferSet.inl">
       <Filter>GraphicsSystem\DirectX12\DataBuffer\Output</Filter>
+    </None>
+    <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12ParameterSet.inl">
+      <Filter>GraphicsSystem\DirectX12\Parameter</Filter>
+    </None>
+    <None Include="..\..\..\synkro\src\gfx\Dx12\Dx12ResourceImpl.inl">
+      <Filter>GraphicsSystem\DirectX12\Resource</Filter>
     </None>
   </ItemGroup>
 </Project>

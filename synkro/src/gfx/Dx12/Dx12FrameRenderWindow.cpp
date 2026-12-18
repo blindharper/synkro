@@ -34,11 +34,12 @@ namespace gfx
 {
 
 
-Dx12FrameRenderWindow::Dx12FrameRenderWindow( IDXGIFactory1* factory, ID3D12GraphicsCommandList* commandList, Dx12GraphicsDevice* device, IFrameWindow* window, const DisplayMode& displayMode, Bool vsync, UInt sampleCount, UInt sampleQuality ) :
+Dx12FrameRenderWindow::Dx12FrameRenderWindow( IDXGIFactory4* factory, ID3D12CommandQueue* commandQueue, ID3D12GraphicsCommandList* commandList, Dx12GraphicsDevice* device, IFrameWindow* window, const DisplayMode& displayMode, Bool vsync, UInt sampleCount, UInt sampleQuality ) :
 	FrameRenderWindowImpl<IFrameRenderWindow>( device, window, sampleCount ),
 	_factory( factory ),
 	_device( device->_device ),
 	_rtvHeap( device->_rtvHeap ),
+	_commandQueue( commandQueue ),
 	_commandList( commandList ),
 	_swapChain( nullptr ),
 	_renderTarget( nullptr ),
@@ -79,26 +80,20 @@ Bool Dx12FrameRenderWindow::SetDisplayMode( const DisplayMode& displayMode )
 	}
 
 	// Prepare presentation parameters.
-	DXGI_SWAP_CHAIN_DESC sd;
+	DXGI_SWAP_CHAIN_DESC1 sd = {};
 	PixelFormat format		= (displayMode.Depth == 32) ? PixelFormat::R8G8B8A8 : PixelFormat::R5G6B5;
-	sd.BufferDesc.Width		= displayMode.Width;
-	sd.BufferDesc.Height	= displayMode.Height;
-	sd.BufferDesc.Format	= DxGi::Convert( format );
-	sd.BufferDesc.RefreshRate.Numerator = 60;
-	sd.BufferDesc.RefreshRate.Denominator = 1;
-	sd.BufferDesc.ScanlineOrdering = DXGI_MODE_SCANLINE_ORDER_UNSPECIFIED;
-	sd.BufferDesc.Scaling	= DXGI_MODE_SCALING_UNSPECIFIED;
+	sd.Width				= displayMode.Width;
+	sd.Height				= displayMode.Height;
+	sd.Format				= DxGi::Convert( format );
 	sd.SampleDesc.Count		= _sampleCount;
 	sd.SampleDesc.Quality	= _sampleQuality;
 	sd.BufferUsage			= DXGI_USAGE_RENDER_TARGET_OUTPUT;
-	sd.BufferCount			= 1;
-	sd.OutputWindow			= (HWND)_window->GetHandle();
-	sd.Windowed				= !displayMode.Fullscreen;
-	sd.SwapEffect			= DXGI_SWAP_EFFECT_DISCARD;
+	sd.BufferCount			= 2;
+	sd.SwapEffect			= DXGI_SWAP_EFFECT_FLIP_DISCARD;
 	sd.Flags				= DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
 	HRESULT hr = S_OK;
-	if ( FAILED(hr = _factory->CreateSwapChain(_device, &sd, &_swapChain)) )
-		throw GraphicsException( Str::RenderWindowFail, String::Format(Str::CallFail, L"IDXGIFactory1::CreateSwapChain()"), Dx12::ToString(hr) );
+	if ( FAILED(hr = _factory->CreateSwapChainForHwnd(_commandQueue, (HWND)_window->GetHandle(), &sd, nullptr, nullptr, &_swapChain)) )
+		throw GraphicsException( Str::RenderWindowFail, String::Format(Str::CallFail, L"IDXGIFactory2::CreateSwapChainForHwnd()"), Dx12::ToString(hr) );
 
 	// Create back buffer resource.
 	if ( FAILED(hr = _swapChain->GetBuffer(0, __uuidof(ID3D12Resource), (void**)&_renderTarget)) )
@@ -106,7 +101,7 @@ Bool Dx12FrameRenderWindow::SetDisplayMode( const DisplayMode& displayMode )
 
 	// Create render target view.
 	D3D12_RENDER_TARGET_VIEW_DESC rtvDesc = {};
-	rtvDesc.Format			= sd.BufferDesc.Format;
+	rtvDesc.Format			= sd.Format;
 	rtvDesc.ViewDimension	= D3D12_RTV_DIMENSION_TEXTURE2D;
 	_rtv = _rtvHeap->GetCPUDescriptorHandleForHeapStart();
 	_device->CreateRenderTargetView( _renderTarget, &rtvDesc, _rtv );
@@ -117,12 +112,13 @@ Bool Dx12FrameRenderWindow::SetDisplayMode( const DisplayMode& displayMode )
 			return false;
 	}
 
-	// Adjust window size to get the desired client area size.
+	// TODO: !!!
+	/*// Adjust window size to get the desired client area size.
 	if ( !displayMode.Fullscreen )
 	{
 		if ( FAILED(hr = _swapChain->ResizeTarget(&sd.BufferDesc)) )
 			return false;
-	}
+	}*/
 
 	// Create viewport.
 	_viewport.TopLeftX		= 0.0f;

@@ -18,6 +18,8 @@
 #include "Dx12StructuredBuffer.h"
 #include "Dx12ScissorRect.h"
 #include "Dx12PipelineState.h"
+#include "Dx12Primitive.h"
+#include "Dx12Program.h"
 #include "Dx12.h"
 #include <gfx/GraphicsException.h>
 #include <gfx/Dx/DxGi.h>
@@ -49,6 +51,7 @@ Dx12GraphicsDevice::Dx12GraphicsDevice( IDXGIFactory4* factory, IUnknown* adapte
 	_level( D3D_FEATURE_LEVEL_11_0 ),
 	_factory( factory ),
 	_device( nullptr ),
+	_commandQueue( nullptr ),
 	_rtvHeap( nullptr ),
 	_srvHeap( nullptr )
 {
@@ -61,6 +64,13 @@ Dx12GraphicsDevice::Dx12GraphicsDevice( IDXGIFactory4* factory, IUnknown* adapte
 		throw GraphicsException( Str::GraphicsDeviceFail, String::Format(Str::CallFail, L"D3D12CreateDevice()"), Dx12::ToString(hr) );
 
 	LogInfo( MessagePriority::Normal, Formatter::Format(L"Device feature level: 0x{0,x}", _level) );
+
+	// Create command queue.
+	D3D12_COMMAND_QUEUE_DESC queueDesc = {};
+	queueDesc.Flags = D3D12_COMMAND_QUEUE_FLAG_NONE;
+	queueDesc.Type	= D3D12_COMMAND_LIST_TYPE_DIRECT;
+	if ( FAILED(hr = _device->CreateCommandQueue(&queueDesc, __uuidof(ID3D12CommandQueue), (void**)&_commandQueue)) )
+		throw GraphicsException( Str::GraphicsDeviceFail, String::Format(Str::CallFail, L"ID3D12Device::CreateCommandQueue()"), Dx12::ToString(hr) );
 
 	// Create render target views descriptor heap.
 	D3D12_DESCRIPTOR_HEAP_DESC rtvHeapDesc = {};
@@ -86,12 +96,12 @@ Dx12GraphicsDevice::~Dx12GraphicsDevice()
 
 IFrameRenderWindow* Dx12GraphicsDevice::CreateRenderWindow( IFrameWindow* window, const DisplayMode& displayMode, Bool vsync, UInt sampleCount, UInt sampleQuality )
 {
-	return new Dx12FrameRenderWindow( _factory, nullptr, this, window, displayMode, vsync, sampleCount, sampleQuality );
+	return new Dx12FrameRenderWindow( _factory, _commandQueue, nullptr, this, window, displayMode, vsync, sampleCount, sampleQuality );
 }
 
 IViewRenderWindow* Dx12GraphicsDevice::CreateRenderWindow( IViewWindow* window, const PixelFormat& format, Bool vsync, UInt sampleCount, UInt sampleQuality )
 {
-	return new Dx12ViewRenderWindow( _factory, nullptr, this, window, format, vsync, sampleCount, sampleQuality );
+	return new Dx12ViewRenderWindow( _factory, _commandQueue, nullptr, this, window, format, vsync, sampleCount, sampleQuality );
 }
 
 IRenderTextureSet* Dx12GraphicsDevice::CreateRenderTextures( UInt size )
@@ -183,20 +193,16 @@ IStructuredBuffer* Dx12GraphicsDevice::CreateStructuredBuffer( const DataUsage& 
 
 IPrimitive* Dx12GraphicsDevice::CreatePrimitive( IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool interleaved, Bool adjacency )
 {
-	throw Exception( L"Dx12GraphicsDevice::CreatePrimitive() not implemented!" );
-
-	return nullptr; // TODO: return new Dx12Primitive( this, program, usage, access, type, indexType, vertexCount, indexCount, instanceCount, pointCount, interleaved, adjacency );
+	return new Dx12Primitive( _device, nullptr, program, usage, access, type, indexType, vertexCount, indexCount, instanceCount, pointCount, interleaved, adjacency );
 }
 
 IProgram* Dx12GraphicsDevice::CreateProgram( IProgram* parent, IDataFormat* inputFormat, IDataFormat* outputFormat, io::IStream* vertexProgram, io::IStream* hullProgram, io::IStream* domainProgram, io::IStream* geometryProgram, io::IStream* pixelProgram )
 {
-	throw Exception( L"Dx12GraphicsDevice::CreateProgram() not implemented!" );
-
-	/*if ( (_programDir==nullptr)&&(vertexProgram->GetDirectory()->GetStream(L"scene.vsh")!=nullptr) )
+	if ( (_programDir == nullptr) && (vertexProgram->GetDirectory()->GetStream(L"scene.vsh") != nullptr) )
 	{
 		_programDir = vertexProgram->GetDirectory();
-	}*/
-	return nullptr; // TODO: return new Dx12Program( this, parent, inputFormat, outputFormat, vertexProgram, hullProgram, domainProgram, geometryProgram, pixelProgram );
+	}
+	return new Dx12Program( this, parent, inputFormat, outputFormat, vertexProgram, hullProgram, domainProgram, geometryProgram, pixelProgram );
 }
 
 IPipelineState* Dx12GraphicsDevice::CreatePipelineState()

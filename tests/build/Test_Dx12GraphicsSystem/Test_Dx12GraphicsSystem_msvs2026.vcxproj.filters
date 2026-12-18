@@ -281,6 +281,60 @@
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12IndexBuffer.cpp">
       <Filter>gfx\Dx12</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12FrameRenderWindow.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12Include.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBuffer.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12OutputBufferSet.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12PipelineState.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12PlainTexture.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12Primitive.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12Program.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ProgramStage.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ScissorRect.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12StructuredBuffer.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12VertexBuffer.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12VertexBufferSet.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ViewRenderWindow.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ParameterSet.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ProgramParam.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ResourceSet.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12TypedBuffer.cpp">
+      <Filter>gfx\Dx12</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="win">

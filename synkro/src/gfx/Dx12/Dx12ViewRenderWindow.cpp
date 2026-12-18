@@ -34,10 +34,11 @@ namespace gfx
 {
 
 
-Dx12ViewRenderWindow::Dx12ViewRenderWindow( IDXGIFactory1* factory, ID3D12GraphicsCommandList* commandList, Dx12GraphicsDevice* device, IViewWindow* window, const PixelFormat& format, Bool vsync, UInt sampleCount, UInt sampleQuality ) :
+Dx12ViewRenderWindow::Dx12ViewRenderWindow( IDXGIFactory4* factory, ID3D12CommandQueue* commandQueue, ID3D12GraphicsCommandList* commandList, Dx12GraphicsDevice* device, IViewWindow* window, const PixelFormat& format, Bool vsync, UInt sampleCount, UInt sampleQuality ) :
 	ViewRenderWindowImpl<IViewRenderWindow>( device, window, format, sampleCount ),
 	_factory( factory ),
 	_device( device->_device ),
+	_commandQueue( commandQueue ),
 	_commandList( commandList ),
 	_swapChain( nullptr ),
 	_renderTarget( nullptr ),
@@ -47,22 +48,17 @@ Dx12ViewRenderWindow::Dx12ViewRenderWindow( IDXGIFactory1* factory, ID3D12Graphi
 
 	// Create swap chain.
 	Zero( &_sd );
-	_sd.BufferDesc.Width		= _window->GetWidth();
-	_sd.BufferDesc.Height		= _window->GetHeight();
-	_sd.BufferDesc.Format		= DxGi::Convert( _format );
-	_sd.BufferDesc.RefreshRate.Numerator = 60;
-	_sd.BufferDesc.RefreshRate.Denominator = 1;
-	_sd.BufferDesc.ScanlineOrdering = DXGI_MODE_SCANLINE_ORDER_UNSPECIFIED;
-	_sd.BufferDesc.Scaling		= DXGI_MODE_SCALING_UNSPECIFIED;
+	_sd.Width					= _window->GetWidth();
+	_sd.Height					= _window->GetHeight();
+	_sd.Format					= DxGi::Convert( _format );
 	_sd.SampleDesc.Count		= sampleCount;
 	_sd.SampleDesc.Quality		= sampleQuality;
 	_sd.BufferUsage				= DXGI_USAGE_RENDER_TARGET_OUTPUT;
-	_sd.BufferCount				= 1;
-	_sd.OutputWindow			= (HWND)_window->GetHandle();
-	_sd.Windowed				= TRUE;
-	_sd.SwapEffect				= DXGI_SWAP_EFFECT_DISCARD;
-	if ( FAILED(hr = _factory->CreateSwapChain(_device, &_sd, &_swapChain)) )
-		throw GraphicsException( Str::RenderWindowFail, String::Format(Str::CallFail, L"IDXGIFactory::CreateSwapChain()"), Dx12::ToString(hr) );
+	_sd.BufferCount				= 2;
+	_sd.SwapEffect				= DXGI_SWAP_EFFECT_FLIP_DISCARD;
+	_sd.Flags				= DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
+	if ( FAILED(hr = _factory->CreateSwapChainForHwnd(_commandQueue, (HWND)_window->GetHandle(), &_sd, nullptr, nullptr, &_swapChain)) )
+		throw GraphicsException( Str::RenderWindowFail, String::Format(Str::CallFail, L"IDXGIFactory2::CreateSwapChainForHwnd()"), Dx12::ToString(hr) );
 
 	// Create back buffer resource.
 	if ( FAILED(hr = _swapChain->GetBuffer(0, __uuidof(ID3D12Resource), (void**)&_renderTarget)) )
@@ -70,7 +66,7 @@ Dx12ViewRenderWindow::Dx12ViewRenderWindow( IDXGIFactory1* factory, ID3D12Graphi
 
 	// Create render target view.
 	D3D12_RENDER_TARGET_VIEW_DESC rtvDesc = {};
-	rtvDesc.Format			= _sd.BufferDesc.Format;
+	rtvDesc.Format			= _sd.Format;
 	rtvDesc.ViewDimension	= D3D12_RTV_DIMENSION_TEXTURE2D;
 	_rtv = device->_rtvHeap->GetCPUDescriptorHandleForHeapStart();
 	_device->CreateRenderTargetView( _renderTarget, &rtvDesc, _rtv );
