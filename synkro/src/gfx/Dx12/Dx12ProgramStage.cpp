@@ -12,9 +12,9 @@
 //==============================================================================
 #include "config.h"
 #include "Dx12ProgramStage.h"
-/*#include "Dx12ParameterSet.h"
+#include "Dx12ParameterSet.h"
 #include "Dx12ResourceSet.h"
-#include "Dx12SamplerStateSet.h"*/
+/*#include "Dx12SamplerStateSet.h"*/
 #include <gfx/ProgramStageTypeConst.h>
 #include <gfx/IProgram.h>
 #include <gfx/IProgramStage.h>
@@ -95,9 +95,9 @@ Dx12ProgramStage::Dx12ProgramStage( IProgram* parentProgram/*, Dx12Context* cont
 	const UINT samplersStartSlot = GetSamplersStartSlot( parentSamplers, grandParentSamplers );
 
 	// TODO:
-	/*_params = new Dx12ParameterSet( context, reflect, type, parentParams, grandParentParams, paramsStartSlot );
-	_resources	= new Dx12ResourceSet( context, reflect, type, resStartSlot );
-	_samplers	= new Dx12SamplerStateSet( context, reflect, type, samplersStartSlot );*/
+	_params = new Dx12ParameterSet( /*context,*/ reflect, type, parentParams, grandParentParams, paramsStartSlot );
+	_resources	= new Dx12ResourceSet( /*context,*/ reflect, type, resStartSlot);
+	//_samplers	= new Dx12SamplerStateSet( /*context, */reflect, type, samplersStartSlot);
 }
 
 Dx12ProgramStage::~Dx12ProgramStage()

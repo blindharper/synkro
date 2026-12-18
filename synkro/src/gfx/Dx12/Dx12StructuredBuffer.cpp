@@ -33,7 +33,7 @@ namespace gfx
 
 Dx12StructuredBuffer::Dx12StructuredBuffer( ID3D12Device* device, const DataUsage& usage, UInt stride, UInt count ) :
 	StructuredBufferImpl<IStructuredBuffer>( stride, count ),
-	/*Dx12ResourceImpl<Dx12Resource>(context),*/
+	Dx12ResourceImpl<Dx12Resource>( /*context*/ ),
 	_buffer( nullptr )
 {
 	HRESULT hr = S_OK;

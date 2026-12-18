@@ -135,11 +135,9 @@ void Dx12Program::Save( ID3DBlob* blob, io::IStream* stream )
 void Dx12Program::PrepareShader( Dx12GraphicsDevice* device, const ProgramStageType& type, io::IStream* program, ID3DBlob** code, ID3D12ShaderReflection** reflect )
 {	
 	HRESULT hr = S_OK;
-	ID3DBlob* shaderCode = nullptr;
 	ID3D12ShaderReflection* shaderReflect = nullptr;
-
-	ID3DBlob* shader = (ID3DBlob*)device->GetShader( program );
-	if ( shader == nullptr )
+	ID3DBlob* shaderCode = (ID3DBlob*)device->GetShader( program );
+	if ( shaderCode == nullptr )
 	{
 		// Read code.
 		BinaryReader rd( program );
@@ -177,11 +175,11 @@ void Dx12Program::PrepareShader( Dx12GraphicsDevice* device, const ProgramStageT
 			throw GraphicsException( String::Format(Str::ProgramBuildFail, program->GetName()), Dx12::ToString(hr) );
 
 		// Add shader to cache.
-		device->AddShader( program, shader, shaderReflect );
+		device->AddShader( program, shaderCode, shaderReflect );
 	}
 	else
 	{
-		shader->AddRef();
+		shaderCode->AddRef();
 		shaderReflect = (ID3D12ShaderReflection*)device->GetShaderData( program );
 		shaderReflect->AddRef();
 	}

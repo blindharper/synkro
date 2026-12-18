@@ -35,7 +35,7 @@ class Dx12ViewRenderWindow :
 {
 public:
 	// Constructor & destructor.
-	Dx12ViewRenderWindow( IDXGIFactory1* factory, ID3D12GraphicsCommandList* commandList, Dx12GraphicsDevice* device, win::IViewWindow* window, const img::PixelFormat& format, Bool vsync, UInt sampleCount, UInt sampleQuality );
+	Dx12ViewRenderWindow( IDXGIFactory4* factory, ID3D12CommandQueue* commandQueue, ID3D12GraphicsCommandList* commandList, Dx12GraphicsDevice* device, win::IViewWindow* window, const img::PixelFormat& format, Bool vsync, UInt sampleCount, UInt sampleQuality );
 	~Dx12ViewRenderWindow();
 
 	// IRenderWindow methods.
@@ -44,14 +44,15 @@ public:
 	Bool													Present();
 
 private:
-	IDXGIFactory1*											_factory;
+	IDXGIFactory4*											_factory;
 	ID3D12Device*											_device;
+	ID3D12CommandQueue*										_commandQueue;
 	ID3D12GraphicsCommandList*								_commandList;
-	IDXGISwapChain*											_swapChain;
+	IDXGISwapChain1*										_swapChain;
 	ID3D12Resource*											_renderTarget;
 	D3D12_CPU_DESCRIPTOR_HANDLE								_rtv;
 	D3D12_VIEWPORT											_viewport;
-	DXGI_SWAP_CHAIN_DESC									_sd;
+	DXGI_SWAP_CHAIN_DESC1									_sd;
 	UINT													_syncInterval;
 };
 

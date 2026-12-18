@@ -70,6 +70,7 @@ private:
 	D3D_FEATURE_LEVEL										_level;
 	IDXGIFactory4*											_factory;
 	ID3D12Device*											_device;
+	ID3D12CommandQueue*										_commandQueue;
 	ID3D12DescriptorHeap*									_rtvHeap;
 	ID3D12DescriptorHeap*									_srvHeap;
 };

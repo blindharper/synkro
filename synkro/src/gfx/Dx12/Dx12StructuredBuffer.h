@@ -19,8 +19,8 @@
 #include <gfx/IStructuredBuffer.h>
 #undef new
 #include "Dx12.h"
-/*#include "Dx12Resource.h"
-#include "Dx12ResourceImpl.h"*/
+#include "Dx12Resource.h"
+#include "Dx12ResourceImpl.h"
 #define new SYNKRO_NEW
 
 
@@ -34,8 +34,8 @@ namespace gfx
 
 // DirectX 12 structured buffer implementation.
 class Dx12StructuredBuffer :
-	public StructuredBufferImpl<IStructuredBuffer>/*,
-	public Dx12ResourceImpl<Dx12Resource>*/
+	public StructuredBufferImpl<IStructuredBuffer>,
+	public Dx12ResourceImpl<Dx12Resource>
 {
 public:
 	// Constructor & destructor.
@@ -47,7 +47,6 @@ public:
 
 private:
 	ID3D12Resource*											_buffer;
-	D3D12_CPU_DESCRIPTOR_HANDLE								_srv;
 };
 
 
