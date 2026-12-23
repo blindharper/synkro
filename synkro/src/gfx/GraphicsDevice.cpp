@@ -184,7 +184,7 @@ IStructuredBuffer* GraphicsDevice::CreateStructuredBuffer( const DataUsage& usag
 	return new StructuredBuffer( _device->CreateStructuredBuffer(usage, stride, count) );
 }
 
-IPrimitive* GraphicsDevice::CreatePrimitive( IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool interleaved, Bool adjacency )
+IPrimitive* GraphicsDevice::CreatePrimitive( IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool adjacency )
 {
 	// If there's no hardware tesselation, treat patches as triangle lists.
 	PrimitiveType primType = type;
@@ -194,7 +194,7 @@ IPrimitive* GraphicsDevice::CreatePrimitive( IProgram* program, const DataUsage&
 		primType = PrimitiveType::TriangleList;
 		pointCount = 0;
 	}
-	return new Primitive( _device->CreatePrimitive( ((Program*)program)->_program, usage, access, primType, indexType, vertexCount, indexCount, instanceCount, pointCount, interleaved, adjacency), (Program*)program );
+	return new Primitive( _device->CreatePrimitive( ((Program*)program)->_program, usage, access, primType, indexType, vertexCount, indexCount, instanceCount, pointCount, adjacency), (Program*)program );
 }
 
 IProgram* GraphicsDevice::CreateProgram( IProgram* parent, IDataFormat* inputFormat, IDataFormat* outputFormat, io::IStream* vertexProgram, io::IStream* hullProgram, io::IStream* domainProgram, io::IStream* geometryProgram, io::IStream* pixelProgram )

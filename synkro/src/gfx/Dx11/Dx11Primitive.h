@@ -36,7 +36,7 @@ class Dx11Primitive :
 {
 public:
 	// Constructor & destructor.
-	Dx11Primitive( Dx11Context* context, IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool interleaved, Bool adjacency );
+	Dx11Primitive( Dx11Context* context, IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool adjacency );
 	~Dx11Primitive();
 
 	// IPrimitive methods.

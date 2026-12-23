@@ -310,7 +310,7 @@ ITriangleSet* TransparentMaterial::CreateTriangleSet( const PrimitiveType& type,
 	MaterialDesc* mat = FindMaterial( GetKey(mesh) );
 	ITriangleMeshBatch* batch = mesh->AsBatch();
 	const UInt instanceCount = (batch != nullptr) ? batch->GetCapacity() : 0;
-	gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( mat->Program, usage, access, type, IndexType::Get(vertexCount), vertexCount, indexCount, instanceCount, 0, true, adjacency );
+	gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( mat->Program, usage, access, type, IndexType::Get(vertexCount), vertexCount, indexCount, instanceCount, 0, adjacency );
 	ISceneRenderQueue* queue = mesh->GetScene()->GetRenderQueue();
 	ISceneRenderObject* object = queue->CreateObject( data, false );
 	Assign( object, mat );

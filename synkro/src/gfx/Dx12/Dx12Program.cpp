@@ -39,8 +39,7 @@ namespace gfx
 
 Dx12Program::Dx12Program( Dx12GraphicsDevice* device, IProgram* parent, IDataFormat* inputFormat, IDataFormat* outputFormat, io::IStream* vertexProgram, io::IStream* hullProgram, io::IStream* domainProgram, io::IStream* geometryProgram, io::IStream* fragmentProgram ) :
 	ProgramImpl<IProgram>( parent, inputFormat, outputFormat ),
-	/*_layout(nullptr),
-	_layoutInterleaved( nullptr ),*/
+	/*_layout( nullptr ),*/
 	_vertexCode( nullptr ),
 	_hullCode( nullptr ),
 	_domainCode( nullptr ),
@@ -92,21 +91,16 @@ Dx12Program::Dx12Program( Dx12GraphicsDevice* device, IProgram* parent, IDataFor
 	HRESULT hr = S_OK;
 	D3D12_INPUT_ELEMENT_DESC decl[24];
 	UINT count = 0;
-	count = Dx12::Convert( inputFormat, decl, false );
-	if ( (_vertexCode != nullptr) && FAILED(hr = device->_device->CreateInputLayout(decl, count, _vertexCode->GetBufferPointer(), _vertexCode->GetBufferSize(), &_layout)) )
-		throw GraphicsException( L"Failed to create input layout. #1", String::Format(Str::CallFail, L"ID3D12Device::CreateInputLayout()"), Dx12::ToString(hr) );
-
 	count = Dx12::Convert( inputFormat, decl, true );
-	if ( (_vertexCode != nullptr) && FAILED(hr = device->_device->CreateInputLayout(decl, count, _vertexCode->GetBufferPointer(), _vertexCode->GetBufferSize(), &_layoutInterleaved)) )
-		throw GraphicsException( L"Failed to create input layout. #2", String::Format(Str::CallFail, L"ID3D12Device::CreateInputLayout()"), Dx12::ToString(hr) );
+	if ( (_vertexCode != nullptr) && FAILED(hr = device->_device->CreateInputLayout(decl, count, _vertexCode->GetBufferPointer(), _vertexCode->GetBufferSize(), &_layout)) )
+		throw GraphicsException( L"Failed to create input layout.", String::Format(Str::CallFail, L"ID3D12Device::CreateInputLayout()"), Dx12::ToString(hr) );
 	*/
 }
 
 Dx12Program::~Dx12Program()
 {
 	// TODO: Remove!!!
-	/*SafeRelease(_layout);
-	SafeRelease( _layoutInterleaved );*/
+	/*SafeRelease(_layout);*/
 
 	SafeRelease( _vertexCode );
 	SafeRelease( _hullCode );

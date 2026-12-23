@@ -65,7 +65,7 @@ Billboard::Billboard( ISceneEx* scene, ISynkroContext* context, const String& na
 
 	// Create object.
 	IProgram* program = _context->GetGraphicsSystem()->GetProgram( L"billboard" );
-	gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, true, false );
+	gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, false );
 	_billboard = scene->GetRenderQueue()->CreateObject( data, false );
 
 	// Set vertex positions.

@@ -56,7 +56,7 @@ public:
 	IVolumeTexture*											CreateTexture( const DataUsage& usage, UInt width, UInt height, UInt depth, const img::PixelFormat& format, UInt levelCount );
 	ITypedBuffer*											CreateTypedBuffer( const DataUsage& usage, const ProgramDataType& dataType, UInt count );
 	IStructuredBuffer*										CreateStructuredBuffer( const DataUsage& usage, UInt stride, UInt count );
-	IPrimitive*												CreatePrimitive( IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool interleaved, Bool adjacency );
+	IPrimitive*												CreatePrimitive( IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool adjacency );
 	IProgram*												CreateProgram( IProgram* parent, IDataFormat* inputFormat, IDataFormat* outputFormat, io::IStream* vertexProgram, io::IStream* hullProgram, io::IStream* domainProgram, io::IStream* geometryProgram, io::IStream* pixelProgram );
 	IRect*													CreateScissorRect( Int left, Int top, Int right, Int bottom );
 	IPipelineState*											CreatePipelineState();

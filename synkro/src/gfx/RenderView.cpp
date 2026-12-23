@@ -81,12 +81,12 @@ RenderView::RenderView( GraphicsDevice* device, IRenderWindow* window, IProgram*
 	CreateTextures();
 
 	// Prepare view-specific geometry.
-	_data = (Primitive*)_device->CreatePrimitive( _program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, true, false );
+	_data = (Primitive*)_device->CreatePrimitive( _program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, false );
 	_data->Prepare( &_dataNdc );
 	FillData( _data, 0, 0, _width, _height );
 
 	// Prepare screen-specific geometry.
-	_screen = (Primitive*)_device->CreatePrimitive( _program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, true, false );
+	_screen = (Primitive*)_device->CreatePrimitive( _program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, false );
 	_screen->Prepare( &_screenNdc );
 	FillData( _screen, _left, _top, _width, _height );
 
@@ -130,7 +130,7 @@ void RenderView::EnablePostProcess()
 {
 	if ( _postProcess == nullptr )
 	{
-		_quad = (Primitive*)_device->CreatePrimitive( _program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, true, false );
+		_quad = (Primitive*)_device->CreatePrimitive( _program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, false );
 		_quad->Prepare( &_dataNdc );
 		FillData( _quad, 0, 0, _window->GetWidth(), _window->GetHeight() );
 

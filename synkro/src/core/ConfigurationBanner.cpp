@@ -63,7 +63,7 @@ ConfigurationBanner::ConfigurationBanner( ISynkro* synkro ) :
 	
 	// Create background.
 	IProgram* program = _synkro->GetGraphicsSystem()->GetProgram( L"overlay.colored" );
-	IPrimitive* data = _synkro->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, true, false );
+	IPrimitive* data = _synkro->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, false );
 	_back = window->GetOverlayQueue()->CreateObject( data );
 	_back->SetOrder( Order::GetValue(Order::Lowest, Order::Low) );
 	

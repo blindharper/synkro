@@ -158,7 +158,7 @@ SYNKRO_INLINE UInt BaseRenderWindowImpl<T>::DrawScreen( IPlainRenderTexture* tex
 
 	if ( _screen == nullptr )
 	{
-		_screen = (Primitive*)_device->CreatePrimitive( _programScreen, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, true, false );
+		_screen = (Primitive*)_device->CreatePrimitive( _programScreen, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, false );
 		_screen->Prepare( &_ndc );
 		FillScreen();
 	}

@@ -34,7 +34,7 @@ namespace gfx
 {
 
 
-Dx12Primitive::Dx12Primitive( ID3D12Device* device, ID3D12GraphicsCommandList* commandList, IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool interleaved, Bool adjacency ) :
+Dx12Primitive::Dx12Primitive( ID3D12Device* device, ID3D12GraphicsCommandList* commandList, IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool adjacency ) :
 	PrimitiveImpl<IPrimitive>( program, indexType, type, vertexCount, indexCount, instanceCount, pointCount, adjacency ),
 	_device( device ),
 	_commandList( commandList ),
@@ -45,7 +45,7 @@ Dx12Primitive::Dx12Primitive( ID3D12Device* device, ID3D12GraphicsCommandList* c
 	// TODO:
 	/*// Get vertex declaration.
 	Dx12Program* dx12Program = dynamic_cast<Dx12Program*>( program );
-	_layout = interleaved ? dx12Program->_layoutInterleaved : dx12Program->_layout;
+	_layout = dx12Program->_layout;
 	if ( _layout != nullptr )
 	{
 		_layout->AddRef();
@@ -57,23 +57,12 @@ Dx12Primitive::Dx12Primitive( ID3D12Device* device, ID3D12GraphicsCommandList* c
 	// Create input buffers.
 	IDataFormat* format = program->GetInputFormat();
 	Dx12VertexBufferSet* inputBuffers = new Dx12VertexBufferSet( _commandList );
-	if ( interleaved )
+	UInt vertexSize = 0;
+	for ( UInt i = 0; i < format->GetVertexStreamCount(); ++i )
 	{
-		UInt vertexSize = 0;
-		for ( UInt i = 0; i < format->GetVertexStreamCount(); ++i )
-		{
-			vertexSize += format->GetVertexStreamDataType( i ).Size();
-		}
-		inputBuffers->AddBuffer( new Dx12VertexBuffer(_device, inputBuffers, usage, access, vertexSize, vertexCount) );
+		vertexSize += format->GetVertexStreamDataType( i ).Size();
 	}
-	else
-	{
-		for ( UInt i = 0; i < format->GetVertexStreamCount(); ++i )
-		{
-			UInt size = format->GetVertexStreamDataType( i ).Size();
-			inputBuffers->AddBuffer( new Dx12VertexBuffer(_device, inputBuffers, usage, access, size, vertexCount) );
-		}
-	}
+	inputBuffers->AddBuffer( new Dx12VertexBuffer(_device, inputBuffers, usage, access, vertexSize, vertexCount) );
 
 	if ( format->GetInstanceStreamCount() > 0 )
 	{

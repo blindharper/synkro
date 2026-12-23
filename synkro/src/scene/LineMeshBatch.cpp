@@ -170,7 +170,7 @@ ILineSet* LineMeshBatch::CreateLineSet( const PrimitiveType& type, const String&
 {
 	IProgram* program = _context->GetGraphicsSystem()->GetProgram( L"line.instanced" );
 	const IndexType indexType = (indexCount > 0) ? IndexType::Get( vertexCount ) : IndexType::None;
-	gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, type, indexType, vertexCount, indexCount, _instances.Capacity(), 0, true, adjacency );
+	gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, type, indexType, vertexCount, indexCount, _instances.Capacity(), 0, adjacency );
 	ILineRenderQueue* queue = _scene->GetRenderQueue()->GetLineQueue();
 	ILineRenderObject* object = queue->CreateObject( data );
 	if ( !name.IsNull() )

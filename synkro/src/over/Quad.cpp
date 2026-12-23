@@ -56,7 +56,7 @@ Quad::Quad( IOverlayRenderQueue* queue, IGraphicsSystemEx* graphicsSystem, IBlen
 	_paramOffset = _vertexParams->GetParam( L"p_offset" );
 	_paramColor = _fragmentParams->GetParam( L"p_color" );
 
-	IPrimitive* data = _graphicsSystem->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, true, false );
+	IPrimitive* data = _graphicsSystem->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, false );
 	_quad = queue->CreateObject( data );
 	_quad->SetOrder( Order::GetValue(_groupOrder, _order) );
 	_quad->SetBlendStates( _blendStates );

@@ -56,7 +56,7 @@ PolyLine::PolyLine( IOverlayRenderQueue* queue, IGraphicsSystemEx* graphicsSyste
 	_fragmentParams = program->GetFragmentStage()->GetParameters()->Clone( this->ID(), true );
 	_paramColor = _fragmentParams->GetParam( L"p_color" );
 
-	IPrimitive* data = graphicsSystem->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::LineList, IndexType::None, 2*_pointCount*_width, 0, 0, 0, true, false );
+	IPrimitive* data = graphicsSystem->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::LineList, IndexType::None, 2*_pointCount*_width, 0, 0, 0, false );
 	_polyline = queue->CreateObject( data );
 	_polyline->SetOrder( Order::GetValue(_groupOrder, _order) );
 	_polyline->SetBlendStates( _blendStates );
@@ -77,7 +77,7 @@ PolyLine::PolyLine( IOverlayRenderQueue* queue, IGraphicsSystemEx* graphicsSyste
 	_width( width )
 {
 	IProgram* program = graphicsSystem->GetProgram( L"overlay.colored" );
-	IPrimitive* data = graphicsSystem->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::LineList, IndexType::None, 2*_pointCount*_width, 0, 0, 0, true, false );
+	IPrimitive* data = graphicsSystem->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::LineList, IndexType::None, 2*_pointCount*_width, 0, 0, 0, false );
 	_polyline = queue->CreateObject( data );
 	_polyline->SetOrder( Order::GetValue(_groupOrder, _order) );
 	_polyline->SetBlendStates( _blendStates );

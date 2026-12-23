@@ -157,7 +157,6 @@ void Primitive::InitInstances( UInt instanceCount )
 		}
 
 		// Map streams to instance buffers.
-		Bool interleaved = (format->GetInstanceStreamCount() > 0) ? (_primitive->GetInputBuffers()->GetSize() >= 2) : (_primitive->GetInputBuffers()->GetSize() == 1);
 		UInt cnt = _primitive->GetInputBuffers()->GetSize()-1;
 		UInt offset = 0;
 		for ( UInt i = 0; i < format->GetInstanceStreamCount(); ++i )

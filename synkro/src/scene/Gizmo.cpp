@@ -55,7 +55,7 @@ void Gizmo::Create( IGraphicsSystemEx* graphicsSystem, IScene* scene )
 		return;
 
 	IProgram* program = graphicsSystem->GetProgram( L"line.colored" );
-	gfx::IPrimitive* data = graphicsSystem->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::LineList, IndexType::None, 6+4+6+6, 0, 0, 0, true, false );
+	gfx::IPrimitive* data = graphicsSystem->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::LineList, IndexType::None, 6+4+6+6, 0, 0, 0, false );
 	_gizmo = scene->GetRenderQueue()->GetLineQueue()->CreateObject( data );
 	_gizmo->SetVertexParameters( program->GetVertexStage()->GetParameters()->Clone(_gizmo->ID(), true) );
 	_paramTransform = _gizmo->GetVertexParameters()->GetParam( L"p_transform" );

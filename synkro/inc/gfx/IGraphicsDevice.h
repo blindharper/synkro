@@ -210,11 +210,10 @@ public:
 	 * @param indexCount Number of indices in the primitive.
 	 * @param instanceCount Maximum number of instances the primitive can hold.
 	 * @param pointCount Number of control points for patched primitive.
-	 * @param interleaved Indicates whether to use interleaved or dedicated element buffers.
 	 * @param adjacency Indicates whether the element data contain adjacency information.
 	 * @return Created primitive.
 	 */
-	virtual IPrimitive*										CreatePrimitive( IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool interleaved, Bool adjacency ) = 0;
+	virtual IPrimitive*										CreatePrimitive( IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool adjacency ) = 0;
 
 	/**
 	 * Creates graphics program from a set of streams.

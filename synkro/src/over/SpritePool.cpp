@@ -58,7 +58,7 @@ SpritePool::SpritePool( IOverlayRenderQueue* queue, ISynkroContext* context, IBl
 	_image->Prepare( queue->GetWindow()->GetPixelFormat(), 1 );
 	_resources->Set( 0, _image->AsResource() );
 
-	IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleList, IndexType::None, 6*capacity, 0, 0, 0, true, false );
+	IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleList, IndexType::None, 6*capacity, 0, 0, 0, false );
 	_pool = queue->CreateObject( data );
 	_pool->SetBlendStates( _blendStates );
 	_pool->SetFragmentResources( _resources );
