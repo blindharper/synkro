@@ -68,7 +68,7 @@ INodeAnimationController* PointMeshBatch::CreateAnimationController( IAnimationS
 IPointSet* PointMeshBatch::CreatePointList( const String& name, UInt count, Float size, const ColorMode& colorMode, const Matrix4x4& transform )
 {
 	IProgram* program = _context->GetGraphicsSystem()->GetProgram( L"point.instanced" );
-	gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::PointList, IndexType::None, count, 0, _instances.Capacity(), 0, true, false );
+	gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::PointList, IndexType::None, count, 0, _instances.Capacity(), 0, false );
 	IPointRenderQueue* queue = _scene->GetRenderQueue()->GetPointQueue();
 	IPointRenderObject* object = queue->CreateObject( data );
 	if ( !name.IsNull() )

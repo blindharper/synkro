@@ -58,7 +58,6 @@ private:
 
 	Dx11Context												_context;
 	ID3D11InputLayout*										_layout;
-	ID3D11InputLayout*										_layoutInterleaved;
 	ID3D10Blob*												_vertexCode;
 	ID3D11VertexShader*										_vertexShader;
 	ID3D10Blob*												_hullCode;

@@ -47,7 +47,7 @@ SkysphereRenderObject::SkysphereRenderObject( IGraphicsSystemEx* graphicsSystem,
 	constexpr UInt indexCount = 6*stackCount*sliceCount;
 	_elementCount = indexCount;
 
-	gfx::IPrimitive* data = graphicsSystem->GetDevice()->CreatePrimitive( _program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleList, IndexType::Long, vertexCount, indexCount, 0, 0, true, false );
+	gfx::IPrimitive* data = graphicsSystem->GetDevice()->CreatePrimitive( _program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleList, IndexType::Long, vertexCount, indexCount, 0, 0, false );
 	((Primitive*)data)->Prepare( nullptr );
 	_data = (IPrimitiveEx*)data;
 

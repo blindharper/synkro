@@ -74,7 +74,7 @@ IPointSet* PointMesh::CreatePointList( const String& name, UInt count, Float siz
 {
 	String programName = (colorMode == ColorMode::Colored) ? L"point.colored" : L"point.monochrome";
 	IProgram* program = _context->GetGraphicsSystem()->GetProgram( programName );
-	gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::PointList, IndexType::None, count, 0, 0, 0, true, false );
+	gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::PointList, IndexType::None, count, 0, 0, 0, false );
 	IPointRenderQueue* queue = _scene->GetRenderQueue()->GetPointQueue();
 	IPointRenderObject* object = queue->CreateObject( data );
 	if ( !name.IsNull() )

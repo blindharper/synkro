@@ -52,8 +52,7 @@ private:
 	void													Save( ID3DBlob* blob, io::IStream* stream );
 	void													PrepareShader( Dx12GraphicsDevice* device, const ProgramStageType& type, io::IStream* program, ID3DBlob** code, ID3D12ShaderReflection** reflect );
 
-	/*ID3D12InputLayout* _layout;
-	ID3D12InputLayout*										_layoutInterleaved;*/
+	/*ID3D12InputLayout* _layout;*/
 	ID3DBlob*												_vertexCode;
 	ID3DBlob*												_hullCode;
 	ID3DBlob*												_domainCode;

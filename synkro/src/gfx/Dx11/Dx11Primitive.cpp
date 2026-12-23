@@ -34,7 +34,7 @@ namespace gfx
 {
 
 
-Dx11Primitive::Dx11Primitive( Dx11Context* context, IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool interleaved, Bool adjacency ) :
+Dx11Primitive::Dx11Primitive( Dx11Context* context, IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool adjacency ) :
 	PrimitiveImpl<IPrimitive>( program, indexType, type, vertexCount, indexCount, instanceCount, pointCount, adjacency ),
 	_context( context ),
 	_first( true )
@@ -43,7 +43,7 @@ Dx11Primitive::Dx11Primitive( Dx11Context* context, IProgram* program, const Dat
 
 	// Get vertex declaration.
 	Dx11Program* dx11Program = dynamic_cast<Dx11Program*>( program );
-	_layout = interleaved ? dx11Program->_layoutInterleaved : dx11Program->_layout;
+	_layout = dx11Program->_layout;
 	if ( _layout != nullptr )
 	{
 		_layout->AddRef();
@@ -55,23 +55,12 @@ Dx11Primitive::Dx11Primitive( Dx11Context* context, IProgram* program, const Dat
 	// Create input buffers.
 	IDataFormat* format = program->GetInputFormat();
 	Dx11VertexBufferSet* inputBuffers = new Dx11VertexBufferSet( context );
-	if ( interleaved )
+	UInt vertexSize = 0;
+	for ( UInt i = 0; i < format->GetVertexStreamCount(); ++i )
 	{
-		UInt vertexSize = 0;
-		for ( UInt i = 0; i < format->GetVertexStreamCount(); ++i )
-		{
-			vertexSize += format->GetVertexStreamDataType( i ).Size();
-		}
-		inputBuffers->AddBuffer( new Dx11VertexBuffer(inputBuffers, context, usage, access, vertexSize, vertexCount) );
+		vertexSize += format->GetVertexStreamDataType( i ).Size();
 	}
-	else
-	{
-		for ( UInt i = 0; i < format->GetVertexStreamCount(); ++i )
-		{
-			UInt size = format->GetVertexStreamDataType( i ).Size();
-			inputBuffers->AddBuffer( new Dx11VertexBuffer(inputBuffers, context, usage, access, size, vertexCount) );
-		}
-	}
+	inputBuffers->AddBuffer( new Dx11VertexBuffer(inputBuffers, context, usage, access, vertexSize, vertexCount) );
 
 	if ( format->GetInstanceStreamCount() > 0 )
 	{

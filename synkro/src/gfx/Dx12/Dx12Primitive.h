@@ -36,7 +36,7 @@ class Dx12Primitive :
 {
 public:
 	// Constructor & destructor.
-	Dx12Primitive( ID3D12Device* device, ID3D12GraphicsCommandList* commandList, IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool interleaved, Bool adjacency );
+	Dx12Primitive( ID3D12Device* device, ID3D12GraphicsCommandList* commandList, IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool adjacency );
 	~Dx12Primitive();
 
 	// IPrimitive methods.

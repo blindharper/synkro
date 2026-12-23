@@ -138,7 +138,7 @@ UInt FontEx::GetTextCapacity( const String& text )
 
 IOverlayRenderObject* FontEx::CreateText( IOverlayRenderQueue* queue, UInt capacity, UInt order )
 {
-	IPrimitive* data = _overlay->_context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( _overlay->_fontProgram, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleList, IndexType::None, 6*capacity, 0, 0, 0, true, false );
+	IPrimitive* data = _overlay->_context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( _overlay->_fontProgram, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleList, IndexType::None, 6*capacity, 0, 0, 0, false );
 	IOverlayRenderObject* obj = queue->CreateObject( data );
 	obj->EnableSmoothing( _size > 13 );
 	obj->SetBlendStates( _overlay->_blendStates );

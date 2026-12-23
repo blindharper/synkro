@@ -40,7 +40,6 @@ Dx11Program::Dx11Program( Dx11GraphicsDevice* device, IProgram* parent, IDataFor
 	ProgramImpl<IProgram>( parent, inputFormat, outputFormat ),
 	_context( device ),
 	_layout( nullptr ),
-	_layoutInterleaved( nullptr ),
 	_vertexCode( nullptr ),
 	_vertexShader( nullptr ),
 	_hullCode( nullptr ),
@@ -96,19 +95,14 @@ Dx11Program::Dx11Program( Dx11GraphicsDevice* device, IProgram* parent, IDataFor
 	HRESULT hr = S_OK;
 	D3D11_INPUT_ELEMENT_DESC decl[24];
 	UINT count = 0;
-	count = Dx11::Convert( inputFormat, decl, false );
-	if ( (_vertexCode != nullptr) && FAILED(hr = device->_device->CreateInputLayout(decl, count, _vertexCode->GetBufferPointer(), _vertexCode->GetBufferSize(), &_layout)) )
-		throw GraphicsException( L"Failed to create input layout. #1", String::Format(Str::CallFail, L"ID3D11Device::CreateInputLayout()"), Dx11::ToString(hr) );
-
 	count = Dx11::Convert( inputFormat, decl, true );
-	if ( (_vertexCode != nullptr) && FAILED(hr = device->_device->CreateInputLayout(decl, count, _vertexCode->GetBufferPointer(), _vertexCode->GetBufferSize(), &_layoutInterleaved)) )
-		throw GraphicsException( L"Failed to create input layout. #2", String::Format(Str::CallFail, L"ID3D11Device::CreateInputLayout()"), Dx11::ToString(hr) );
+	if ( (_vertexCode != nullptr) && FAILED(hr = device->_device->CreateInputLayout(decl, count, _vertexCode->GetBufferPointer(), _vertexCode->GetBufferSize(), &_layout)) )
+		throw GraphicsException( L"Failed to create input layout.", String::Format(Str::CallFail, L"ID3D11Device::CreateInputLayout()"), Dx11::ToString(hr) );
 }
 
 Dx11Program::~Dx11Program()
 {
 	SafeRelease( _layout );
-	SafeRelease( _layoutInterleaved );
 
 	SafeRelease( _vertexCode );
 	SafeRelease( _vertexShader );

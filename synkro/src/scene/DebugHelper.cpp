@@ -116,7 +116,7 @@ void DebugHelper::Create( const PrimitiveType& type, IGraphicsSystemEx* graphics
 
 	IProgram* program = graphicsSystem->GetProgram( L"line.monochrome" );
 	IndexType indexType = (indexCount > 0) ? IndexType::Short : IndexType::None;
-	gfx::IPrimitive* data = graphicsSystem->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, type, indexType, vertexCount, indexCount, 0, 0, true, false );
+	gfx::IPrimitive* data = graphicsSystem->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, type, indexType, vertexCount, indexCount, 0, 0, false );
 	_helper = scene->GetRenderQueue()->GetLineQueue()->CreateObject( data );
 	_helper->SetVertexParameters( program->GetVertexStage()->GetParameters()->Clone(_helper->ID(), true) );
 	_paramTransform = _helper->GetVertexParameters()->GetParam( L"p_transform" );

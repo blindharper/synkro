@@ -44,7 +44,7 @@ SkyboxRenderObject::SkyboxRenderObject( IGraphicsSystemEx* graphicsSystem ) :
 	const UInt height = window->GetHeight();
 	Ndc ndc( window, width, height );
 
-	IPrimitive* data = graphicsSystem->GetDevice()->CreatePrimitive( _program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, true, false );
+	IPrimitive* data = graphicsSystem->GetDevice()->CreatePrimitive( _program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, false );
 	((Primitive*)data)->Prepare( &ndc );
 	_data = (IPrimitiveEx*)data;
 	P(IVector4Stream) streamPos = (IVector4Stream*)_data->GetVertexStream( DataStream::Position2D, 0 );

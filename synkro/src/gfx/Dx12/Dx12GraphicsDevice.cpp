@@ -191,9 +191,9 @@ IStructuredBuffer* Dx12GraphicsDevice::CreateStructuredBuffer( const DataUsage& 
 	return new Dx12StructuredBuffer( _device, usage, stride, count );
 }
 
-IPrimitive* Dx12GraphicsDevice::CreatePrimitive( IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool interleaved, Bool adjacency )
+IPrimitive* Dx12GraphicsDevice::CreatePrimitive( IProgram* program, const DataUsage& usage, const DataAccess& access, const PrimitiveType& type, const IndexType& indexType, UInt vertexCount, UInt indexCount, UInt instanceCount, UInt pointCount, Bool adjacency )
 {
-	return new Dx12Primitive( _device, nullptr, program, usage, access, type, indexType, vertexCount, indexCount, instanceCount, pointCount, interleaved, adjacency );
+	return new Dx12Primitive( _device, nullptr, program, usage, access, type, indexType, vertexCount, indexCount, instanceCount, pointCount, adjacency );
 }
 
 IProgram* Dx12GraphicsDevice::CreateProgram( IProgram* parent, IDataFormat* inputFormat, IDataFormat* outputFormat, io::IStream* vertexProgram, io::IStream* hullProgram, io::IStream* domainProgram, io::IStream* geometryProgram, io::IStream* pixelProgram )

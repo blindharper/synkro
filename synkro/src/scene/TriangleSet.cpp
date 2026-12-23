@@ -61,7 +61,7 @@ TriangleSet::TriangleSet( ITriangleSet* set, ISynkroContext* context, const Debu
 	{
 		_normals.SetSize( 2*set->GetVertexCount() );
 		IProgram* program = _context->GetGraphicsSystem()->GetProgram( L"line.colored" );
-		gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::LineList, IndexType::None, _normals.Size(), 0, 0, 0, true, false );
+		gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::LineList, IndexType::None, _normals.Size(), 0, 0, 0, false );
 		_objectNormals = _set->GetRenderObject()->GetQueue()->GetLineQueue()->CreateObject(data);
 		_objectNormals->SetVertexParameters( program->GetVertexStage()->GetParameters()->Clone(_objectNormals->ID(), true) );
 		_paramNormalsTransform = _objectNormals->GetVertexParameters()->GetParam( L"p_transform" );

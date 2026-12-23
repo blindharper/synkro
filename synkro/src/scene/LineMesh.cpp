@@ -132,7 +132,7 @@ ILineSet* LineMesh::CreateLineSet( Bool fourDimensions, const PrimitiveType& typ
 	}
 	IProgram* program = _context->GetGraphicsSystem()->GetProgram( programName );
 	const IndexType indexType = (indexCount > 0) ? IndexType::Get( vertexCount ) : IndexType::None;
-	gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, type, indexType, vertexCount, indexCount, 0, 0, true, adjacency );
+	gfx::IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, type, indexType, vertexCount, indexCount, 0, 0, adjacency );
 	ILineRenderQueue* queue = _scene->GetRenderQueue()->GetLineQueue();
 	ILineRenderObject* object = queue->CreateObject( data );
 	if ( !name.IsNull() )

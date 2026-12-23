@@ -70,7 +70,7 @@ Sprite::Sprite( ISynkroContext* context, IOverlayRenderQueue* queue, IBlendState
 	_image->Prepare( queue->GetWindow()->GetPixelFormat(), 1 );
 	_resources->Set( 0, _image->AsResource() );
 
-	IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, true, false );
+	IPrimitive* data = _context->GetGraphicsSystem()->GetDevice()->CreatePrimitive( program, DataUsage::Dynamic, DataAccess::WriteOnly, PrimitiveType::TriangleStrip, IndexType::None, 4, 0, 0, 0, false );
 	_sprite = queue->CreateObject( data );
 	_sprite->SetOrder( Order::GetValue(_groupOrder, _order) );
 	_sprite->SetBlendStates( _blendStates );
