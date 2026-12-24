@@ -15,7 +15,7 @@
 
 
 #include "config.h"
-#include <gfx/IRenderState.h>
+#include <core/IObject.h>
 #include <math/Vector4.h>
 #include <gfx/TextureFilter.h>
 #include <gfx/TextureAddress.h>
@@ -33,9 +33,14 @@ namespace gfx
  * Sampler state set.
  */
 iface ISamplerStateSet :
-	public IRenderState
+	public core::IObject
 {
 public:
+	/**
+	 * Binds samplers to the pipeline.
+	 */
+	virtual void											Bind() = 0;
+
 	/**
 	 * Sets minification, magnification and mipmap filtering mode for all states in the set. Default is Point.
 	 * @param filter Texture filtering mode.
