@@ -36,10 +36,8 @@ public:
 	SamplerStateSet( ISamplerStateSet* set );
 	SamplerStateSet( const SamplerStateSet& other, UInt ownerID );
 
-	// IRenderState methods.
-	void													Bind();
-
 	// ISamplerStateSet methods.
+	void													Bind();
 	void													SetFilter( const TextureFilter& filter );
 	void													SetMinFilter( const TextureFilter& filter );
 	void													SetMagFilter( const TextureFilter& filter );

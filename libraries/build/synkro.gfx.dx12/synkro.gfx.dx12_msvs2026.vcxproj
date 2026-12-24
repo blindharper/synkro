@@ -422,6 +422,8 @@ del "$(OutDir)$(TargetName).lib"</Command>
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ProgramParam.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ProgramStage.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ResourceSet.cpp" />
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12SamplerState.cpp" />
+    <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12SamplerStateSet.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12ScissorRect.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12StructuredBuffer.cpp" />
     <ClCompile Include="..\..\..\synkro\src\gfx\Dx12\Dx12TypedBuffer.cpp" />
@@ -453,6 +455,8 @@ del "$(OutDir)$(TargetName).lib"</Command>
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12Resource.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12ResourceImpl.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12ResourceSet.h" />
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12SamplerState.h" />
+    <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12SamplerStateSet.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12ScissorRect.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12StructuredBuffer.h" />
     <ClInclude Include="..\..\..\synkro\src\gfx\Dx12\Dx12TypedBuffer.h" />
